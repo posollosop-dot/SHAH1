@@ -1,0 +1,6 @@
+vendor
+data
+server.py
+__pycache__
+*.zip
+node_modules
