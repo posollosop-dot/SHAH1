@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шашлычная №1 — шашлык на углях с доставкой по Липецку</title>
+<meta name="description" content="Шашлык, люля-кебаб и сеты на живом мангале с доставкой по Липецку. Готовим после заказа. Бесплатная доставка от 2 500 ₽.">
+<meta name="theme-color" content="#17120d">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{
+  --bg:#17120d; --panel:#241a11; --panel2:#2e2114; --line:#43301b;
+  --cream:#fff3e0; --muted:#cdb79f; --acc:#e4572e; --acc2:#f59e4c; --good:#7bc47f; --bad:#e05a5a;
+  --r:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--cream); font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.45}
+img{max-width:100%}
+button{font:inherit; cursor:pointer}
+input,textarea,select{font:inherit}
+a{color:var(--acc2)}
+.wrap{max-width:1120px; margin:0 auto; padding:0 14px}
+/* шапка */
+header{position:sticky; top:0; z-index:40; background:rgba(23,18,13,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.hbar{display:flex; align-items:center; gap:10px; padding:10px 0}
+.hbar img.logo{width:46px; height:46px; border-radius:12px; background:#fff3e0; object-fit:cover}
+.brand{font-weight:800; font-size:19px; line-height:1.1}
+.brand small{display:block; font-weight:500; font-size:12px; color:var(--muted)}
+.hbtns{margin-left:auto; display:flex; gap:8px; align-items:center}
+.hbtn{background:var(--panel2); color:var(--cream); border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:14px; text-decoration:none}
+.hbtn.main{background:var(--acc); border-color:var(--acc); color:#fff; font-weight:700}
+/* hero */
+.hero{position:relative; border-radius:0 0 28px 28px; overflow:hidden}
+.hero-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero-shade{position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,6,3,.45),rgba(10,6,3,.82) 70%)}
+.hero-in{position:relative; padding:34px 0 26px; display:flex; gap:18px; align-items:flex-end}
+.hero-txt{flex:1; min-width:0}
+.hero h1{font-size:clamp(30px,6vw,52px); margin:0 0 8px; line-height:1.05; text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero p.sub{font-size:clamp(15px,2.6vw,19px); color:#ffe9cf; margin:0 0 16px; max-width:560px}
+.hero-cta{display:flex; gap:10px; flex-wrap:wrap}
+.btn{border:0; border-radius:999px; padding:13px 22px; font-weight:700; font-size:16px; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+.btn-acc{background:var(--acc); color:#fff}
+.btn-acc:active{transform:scale(.98)}
+.btn-ghost{background:rgba(36,26,17,.85); color:var(--cream); border:1px solid var(--line)}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+.chip{background:rgba(23,18,13,.8); border:1px solid var(--line); color:#ffe9cf; border-radius:999px; padding:6px 12px; font-size:13px}
+.hero-mascot{width:170px; flex:none; filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.hero-mascot img{width:100%; display:block}
+.hero-mascot .bubble{background:#fff3e0; color:#3a2410; border-radius:14px; padding:8px 12px; font-size:13px; font-weight:600; text-align:center; margin-top:-6px}
+@media(max-width:640px){ .hero-mascot{width:104px} .hero-in{padding-top:22px} }
+/* catalog */
+.catbar{position:sticky; top:67px; z-index:30; background:var(--bg); padding:10px 0 8px}
+.catchips{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+.catchips::-webkit-scrollbar{display:none}
+.catchip{flex:none; background:var(--panel); color:var(--cream); border:1px solid var(--line); border-radius:999px; padding:9px 15px; font-size:14px; font-weight:600}
+.catchip.on{background:var(--acc); border-color:var(--acc); color:#fff}
+.tools{display:flex; gap:8px; margin:4px 0 12px}
+.tools input[type=search]{flex:1; background:var(--panel); border:1px solid var(--line); color:var(--cream); border-radius:999px; padding:11px 16px; font-size:15px; outline:none}
+.tools input:focus{border-color:var(--acc2)}
+.hitbtn{background:var(--panel); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 16px; font-weight:700}
+.hitbtn.on{color:#ffb703; border-color:#ffb703}
+.grid{display:grid; grid-template-columns:1fr; gap:16px; padding-bottom:110px}
+@media(min-width:640px){ .grid{grid-template-columns:1fr 1fr} }
+@media(min-width:1024px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+.card{background:var(--panel); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column}
+.card .ph{position:relative; cursor:pointer}
+.card .ph img{width:100%; aspect-ratio:16/10; object-fit:cover; display:block}
+.b-hit{position:absolute; top:10px; left:10px; background:var(--acc); color:#fff; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px}
+.b-temp{position:absolute; bottom:10px; left:10px; background:rgba(0,0,0,.62); color:#ffe9cf; font-size:11px; padding:3px 9px; border-radius:999px}
+.card .bd{padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1}
+.card h3{margin:0; font-size:18px; cursor:pointer}
+.card .wt{color:var(--muted); font-size:13px}
+.card .ds{color:#e8d5bd; font-size:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card .ft{margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:6px}
+.price{font-size:19px; font-weight:800}
+.price small{font-size:12px; color:var(--muted); font-weight:500; display:block}
+.addbtn{margin-left:auto; background:var(--acc); color:#fff; border:0; border-radius:999px; padding:11px 18px; font-weight:700; font-size:15px}
+.addbtn:active{transform:scale(.96)}
+/* cart bar */
+#cartBar{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:45; max-width:640px; margin:0 auto; background:var(--acc); color:#fff; border:0; border-radius:18px; padding:15px 18px; font-size:16px; font-weight:700; display:none; align-items:center; justify-content:space-between; box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#cartBar.show{display:flex}
+/* sheets */
+.overlay{position:fixed; inset:0; background:rgba(8,5,2,.66); z-index:60; opacity:0; pointer-events:none; transition:.22s}
+.overlay.open{opacity:1; pointer-events:auto}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:61; background:var(--panel); border-top:1px solid var(--line); border-radius:24px 24px 0 0; max-height:92vh; overflow-y:auto; transform:translateY(105%); transition:transform .25s; padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet.open{transform:none}
+@media(min-width:720px){ .sheet{left:50%; right:auto; width:640px; margin-left:-320px; border-radius:24px; bottom:16px; max-height:calc(100vh - 32px)} }
+.sheet h2{margin:2px 0 4px; font-size:22px}
+.xbtn{float:right; background:var(--panel2); border:1px solid var(--line); color:var(--cream); width:38px; height:38px; border-radius:50%; font-size:17px}
+.ph-big{width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; margin-bottom:10px}
+.meta{color:var(--muted); font-size:13px}
+.comp{background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:14px; margin:10px 0}
+.qtyrow{display:flex; align-items:center; gap:14px; margin:12px 0}
+.qbtn{width:46px; height:46px; border-radius:50%; background:var(--panel2); color:var(--cream); border:1px solid var(--line); font-size:22px; font-weight:700}
+.qtyval{font-size:18px; font-weight:800; min-width:96px; text-align:center}
+.extra{display:flex; align-items:center; gap:10px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0; font-size:15px}
+.extra input{width:21px; height:21px; accent-color:var(--acc)}
+.extra .ep{margin-left:auto; font-weight:700; white-space:nowrap}
+label.fl{display:block; font-size:13px; color:var(--muted); margin:12px 0 5px}
+input.in, select.in, textarea.in{width:100%; background:var(--bg); border:1px solid var(--line); color:var(--cream); border-radius:12px; padding:12px 13px; font-size:16px; outline:none}
+input.in:focus,textarea.in:focus{border-color:var(--acc2)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.radio-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0}
+.rcard{border:1px solid var(--line); background:var(--panel2); border-radius:14px; padding:12px; cursor:pointer; font-size:15px}
+.rcard.on{border-color:var(--acc); background:#3a2113}
+.rcard b{display:block}
+.rcard small{color:var(--muted)}
+.sumline{display:flex; justify-content:space-between; font-size:15px; padding:3px 0}
+.sumline.tot{font-size:19px; font-weight:800; border-top:1px solid var(--line); margin-top:8px; padding-top:10px}
+.prog{height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; border:1px solid var(--line); margin:8px 0 4px}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.bigbtn{width:100%; background:var(--acc); color:#fff; border:0; border-radius:16px; padding:16px; font-size:17px; font-weight:800; margin-top:14px}
+.bigbtn:disabled{opacity:.45}
+.bigbtn.ghost{background:var(--panel2); color:var(--cream); border:1px solid var(--line)}
+.err{background:#4a1712; border:1px solid #7a2b20; color:#ffd9d2; border-radius:12px; padding:10px 12px; font-size:14px; margin:10px 0; display:none}
+.cline{border:1px solid var(--line); border-radius:16px; padding:12px; margin:10px 0; background:var(--panel2)}
+.cline .nm{font-weight:700}
+.cline .ex{color:var(--muted); font-size:13px; margin-top:3px}
+.crow{display:flex; align-items:center; gap:10px; margin-top:8px}
+.crow .qbtn{width:38px; height:38px; font-size:19px}
+.crow .qtyval{min-width:70px; font-size:16px}
+.crow .tp{margin-left:auto; font-weight:800}
+.rmbtn{background:none; border:0; color:var(--bad); font-size:13px; padding:4px 2px}
+.empty{text-align:center; padding:26px 10px; color:var(--muted)}
+.empty img{width:130px}
+.rec{display:flex; gap:8px; flex-wrap:wrap}
+.rec button{background:var(--panel2); border:1px solid var(--line); color:var(--cream); border-radius:999px; padding:8px 13px; font-size:14px}
+/* tracker */
+.steps{margin:14px 0}
+.step{display:flex; gap:12px; padding:9px 0; color:var(--muted)}
+.step .dot{flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; background:var(--panel2)}
+.step.done{color:var(--cream)}
+.step.done .dot{background:var(--good); border-color:var(--good); color:#10240f}
+.step.cur{color:var(--cream); font-weight:700}
+.step.cur .dot{border-color:var(--acc2); background:var(--acc); color:#fff}
+.step img.tm{width:34px; height:34px; border-radius:9px; background:#fff3e0; object-fit:cover; margin-left:auto}
+/* admin */
+#adminView{display:none}
+.adm-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0}
+@media(min-width:800px){ .adm-cards{grid-template-columns:repeat(4,1fr)} }
+.acard{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:12px}
+.acard .n{font-size:24px; font-weight:800}
+.acard .l{color:var(--muted); font-size:13px}
+.tabs{display:flex; gap:8px; overflow-x:auto; margin:8px 0 14px}
+.tab{background:var(--panel); border:1px solid var(--line); color:var(--cream); border-radius:999px; padding:10px 16px; font-weight:700; flex:none}
+.tab.on{background:var(--acc); border-color:var(--acc)}
+.ocard{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:13px; margin:10px 0}
+.ocard.fresh{border-color:var(--acc2); box-shadow:0 0 0 2px rgba(245,158,76,.35)}
+.ocard h4{margin:0 0 4px; font-size:17px}
+.ocard .mut{color:var(--muted); font-size:13px}
+.ocard .items{background:var(--panel2); border-radius:12px; padding:9px 11px; font-size:14px; margin:8px 0}
+.ocard select.in{padding:10px}
+.btnrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.sbtn{background:var(--panel2); border:1px solid var(--line); color:var(--cream); border-radius:999px; padding:9px 15px; font-weight:700; font-size:14px}
+.sbtn.acc{background:var(--acc); border-color:var(--acc); color:#fff}
+.sbtn.dng{background:#4a1712; border-color:#7a2b20; color:#ffd9d2}
+.chk{display:flex; align-items:center; gap:9px; font-size:15px; margin:10px 0}
+.chk input{width:20px; height:20px; accent-color:var(--acc)}
+#newBanner{display:none; background:var(--acc); color:#fff; font-weight:700; border-radius:14px; padding:12px 14px; margin:10px 0}
+.bars{display:flex; gap:8px; align-items:flex-end; height:90px; margin:12px 0 4px}
+.bar{flex:1; background:var(--acc2); border-radius:6px 6px 0 0; min-height:4px; position:relative}
+.bar span{position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-size:10px; color:var(--muted)}
+footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:14px}
+.toast{position:fixed; left:50%; transform:translate(-50%,80px); bottom:24px; z-index:80; background:#fff3e0; color:#3a2410; font-weight:700; border-radius:999px; padding:12px 20px; opacity:0; transition:.25s; pointer-events:none; max-width:90vw; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:640px){
+  #hdrPhone{display:none}
+  .brand{font-size:17px}
+  .hbtn{padding:8px 11px; font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <img class="logo" src="/assets/mascot.png" alt="Маскот — мастер мангала">
+    <div class="brand">Шашлычная №1<small>мангал · угли · Липецк</small></div>
+    <div class="hbtns">
+      <a class="hbtn" id="hdrPhone" href="tel:+79102547799">Позвонить</a>
+      <button class="hbtn" id="btnTrack" type="button">Мой заказ</button>
+      <button class="hbtn main" id="btnAdmin" type="button">Админка</button>
+    </div>
+  </div>
+</header>
+
+<main id="homeView">
+  <section class="hero">
+    <img class="hero-bg" src="/assets/food/hero.jpg" alt="Шашлык на живом мангале">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <h1>Липецк, мангал зовёт!</h1>
+        <p class="sub">Сочный шашлык, люля и горячие сеты. Готовим после заказа, доставляем с огоньком. Здесь знают толк в мясе — заказывай, пока мангал горячий!</p>
+        <div class="hero-cta">
+          <a class="btn btn-acc" href="#catalog">Открыть меню</a>
+          <button class="btn btn-ghost" id="btnHeroCart" type="button">Собрать заказ</button>
+        </div>
+        <div class="chips">
+          <span class="chip">🔥 Живой мангал</span>
+          <span class="chip">Готовим после заказа</span>
+          <span class="chip" id="chipFree">Доставка от 2 500 ₽ — бесплатно</span>
+          <span class="chip" id="chipHours">Ежедневно 09:00–21:00</span>
+        </div>
+      </div>
+      <div class="hero-mascot">
+        <img src="/assets/mascot.png" alt="Мастер мангала">
+        <div class="bubble" id="mascotBubble">С пылу, с жару — для тебя!</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="catalog">
+    <div class="catbar">
+      <div class="catchips" id="catChips"></div>
+    </div>
+    <div class="tools">
+      <input type="search" id="searchInput" placeholder="Поиск: шейка, люля, шаурма…" aria-label="Поиск блюд">
+      <button class="hitbtn" id="hitToggle" type="button">★ Хиты</button>
+    </div>
+    <div id="menuErr" class="err"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="emptyRes">
+      <img src="/assets/mascot.png" alt="">
+      <p><b>Хм, такого на мангале нет.</b><br>Попробуйте другой запрос или категорию.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <b style="color:var(--cream)">Шашлычная №1</b><br>
+      <span id="footAddr"></span><br>
+      <span id="footHours"></span> · <a id="footPhone" href="tel:+79102547799"></a><br>
+      <span id="footPay"></span><br>
+      <small>Фото блюд на сайте — временные иллюстрации, пока владелец не загрузит настоящие фото заведения в админке.</small>
+    </div>
+  </footer>
+</main>
+
+<!-- АДМИНКА -->
+<main id="adminView">
+  <div class="wrap" style="padding-top:16px; padding-bottom:60px">
+    <button class="sbtn" id="btnBackHome" type="button">← В магазин</button>
+    <h2 style="margin:12px 0 2px">Кабинет владельца</h2>
+    <p class="meta">Управление заказами, меню и настройками. Данные хранятся в настоящей базе.</p>
+
+    <div id="admLogin" class="ocard">
+      <label class="fl" for="pinInput">PIN администратора</label>
+      <input class="in" id="pinInput" type="password" inputmode="numeric" placeholder="••••">
+      <div class="err" id="pinErr"></div>
+      <button class="bigbtn" id="pinBtn" type="button">Войти</button>
+      <p class="meta">Демо-PIN: <b>2026</b> (меняется переменной ADMIN_PIN на сервере).</p>
+    </div>
+
+    <div id="admPanel" class="hidden">
+      <div id="newBanner"></div>
+      <div class="adm-cards" id="admStats"></div>
+      <div class="tabs">
+        <button class="tab on" data-tab="orders" type="button">Заказы</button>
+        <button class="tab" data-tab="menu" type="button">Меню</button>
+        <button class="tab" data-tab="settings" type="button">Настройки</button>
+        <button class="tab" data-tab="stats" type="button">Статистика</button>
+      </div>
+
+      <section id="tab-orders">
+        <div class="catchips" id="ordFilters" style="margin-bottom:8px"></div>
+        <div id="admOrders"></div>
+      </section>
+
+      <section id="tab-menu" class="hidden">
+        <label class="fl" for="prodSelect">Блюдо</label>
+        <select class="in" id="prodSelect"></select>
+        <div class="btnrow">
+          <button class="sbtn acc" id="btnNewProd" type="button">+ Новое блюдо</button>
+          <button class="sbtn dng" id="btnDelProd" type="button">Удалить блюдо</button>
+        </div>
+        <div class="err" id="prodErr"></div>
+        <label class="fl">Название</label><input class="in" id="fName">
+        <label class="fl">Категория</label><select class="in" id="fCat"></select>
+        <div class="grid2">
+          <div><label class="fl">Цена, ₽</label><input class="in" id="fPrice" type="number" min="0" step="1"></div>
+          <div><label class="fl">Вес (подпись)</label><input class="in" id="fWeight"></div>
+        </div>
+        <div class="grid2">
+          <div><label class="fl">Продаётся</label>
+            <select class="in" id="fUnit"><option value="pc">штуками</option><option value="100g">по весу, цена за 100 г</option></select></div>
+          <div><label class="fl">Мин. количество</label><input class="in" id="fMin" type="number" min="1"></div>
+        </div>
+        <label class="fl">Шаг количества</label><input class="in" id="fStep" type="number" min="1">
+        <label class="fl">Краткое описание</label><textarea class="in" id="fDescr" rows="2"></textarea>
+        <label class="fl">Состав</label><textarea class="in" id="fComp" rows="3"></textarea>
+        <label class="fl">Фото: URL или загрузить файл</label>
+        <input class="in" id="fImg" placeholder="/assets/food/…, https://…">
+        <input type="file" id="fImgFile" accept="image/*" style="margin-top:8px; color:var(--muted)">
+        <label class="chk"><input type="checkbox" id="fTemp"> Фото временное (иллюстрация)</label>
+        <label class="chk"><input type="checkbox" id="fHit"> Хит продаж</label>
+        <label class="chk"><input type="checkbox" id="fAvail"> Доступно к заказу</label>
+        <button class="bigbtn" id="btnSaveProd" type="button">Сохранить блюдо</button>
+      </section>
+
+      <section id="tab-settings" class="hidden">
+        <div class="err" id="setErr"></div>
+        <label class="fl">Название заведения</label><input class="in" id="sName">
+        <label class="fl">Телефон заказов</label><input class="in" id="sPhone">
+        <label class="fl">Адрес (самовывоз)</label><input class="in" id="sAddr">
+        <label class="fl">Часы работы</label><input class="in" id="sHours">
+        <div class="grid2">
+          <div><label class="fl">Бесплатная доставка от, ₽</label><input class="in" id="sFree" type="number" min="0"></div>
+          <div><label class="fl">Примерное время готовки, мин</label><input class="in" id="sCook" type="number" min="5"></div>
+        </div>
+        <label class="fl">Примечание о доставке</label><textarea class="in" id="sDelNote" rows="3"></textarea>
+        <label class="fl">Оплата</label><textarea class="in" id="sPayNote" rows="2"></textarea>
+        <button class="bigbtn" id="btnSaveSettings" type="button">Сохранить настройки</button>
+        <div class="ocard">
+          <h4>Telegram-уведомления персоналу</h4>
+          <p id="tgStatus" style="margin:4px 0"></p>
+          <p class="meta">Чтобы включить: создайте бота у @BotFather и задайте на сервере переменные TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID. Пока интеграция не настроена, приложение честно показывает этот статус и ничего не имитирует.</p>
+        </div>
+        <h3>Журнал действий</h3>
+        <div id="auditList" class="meta"></div>
+      </section>
+
+      <section id="tab-stats" class="hidden">
+        <h3 style="margin-top:4px">Популярные блюда</h3>
+        <div id="popularList"></div>
+        <h3>Заказы за 7 дней</h3>
+        <div class="bars" id="bars7"></div>
+        <div style="height:22px"></div>
+        <p class="meta">Выручка — без отменённых заказов.</p>
+      </section>
+
+      <button class="sbtn" id="btnLogout" type="button">Выйти из админки</button>
+    </div>
+  </div>
+</main>
+
+<button id="cartBar" type="button"><span id="cartBarText">Корзина</span><span>Открыть ›</span></button>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- карточка товара -->
+<section class="sheet" id="pSheet" aria-label="Карточка блюда">
+  <div id="pContent"></div>
+</section>
+
+<!-- корзина -->
+<section class="sheet" id="cSheet" aria-label="Корзина">
+  <button class="xbtn" data-close type="button" aria-label="Закрыть">✕</button>
+  <div id="cContent"></div>
+</section>
+
+<!-- оформление -->
+<section class="sheet" id="coSheet" aria-label="Оформление заказа">
+  <button class="xbtn" data-close type="button" aria-label="Закрыть">✕</button>
+  <h2>Оформление заказа</h2>
+  <div class="err" id="coErr"></div>
+  <label class="fl">Как получите заказ?</label>
+  <div class="radio-cards" id="fulCards">
+    <div class="rcard on" data-ful="delivery"><b>Доставка</b><small>по Липецку, от 2 500 ₽ — бесплатно</small></div>
+    <div class="rcard" data-ful="pickup"><b>Самовывоз</b><small id="coPickupAddr"></small></div>
+  </div>
+  <div id="addrBlock">
+    <div class="grid2">
+      <div><label class="fl">Улица *</label><input class="in" id="adStreet" placeholder="ул. …"></div>
+      <div><label class="fl">Дом *</label><input class="in" id="adHouse" placeholder="12"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="fl">Квартира</label><input class="in" id="adFlat"></div>
+      <div><label class="fl">Подъезд</label><input class="in" id="adEnt"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="fl">Этаж</label><input class="in" id="adFloor"></div>
+      <div><label class="fl">Домофон</label><input class="in" id="adInter"></div>
+    </div>
+    <label class="fl">Комментарий курьеру</label><input class="in" id="adComment" placeholder="Оставить у двери, позвонить в домофон…">
+  </div>
+  <div class="grid2">
+    <div><label class="fl">Ваше имя *</label><input class="in" id="coName" autocomplete="name"></div>
+    <div><label class="fl">Телефон *</label><input class="in" id="coPhone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></div>
+  </div>
+  <div class="grid2">
+    <div><label class="fl">Когда доставить</label>
+      <select class="in" id="coWhen"><option value="asap">Как можно скорее</option><option value="time">К определённому времени</option></select></div>
+    <div><label class="fl">Время</label><input class="in" id="coTime" type="time" value="19:00" disabled></div>
+  </div>
+  <label class="fl">Оплата</label>
+  <div class="radio-cards" id="payCards">
+    <div class="rcard on" data-pay="card_on_delivery"><b>Картой при получении</b><small>курьеру или в точке</small></div>
+    <div class="rcard" data-pay="cash_on_delivery"><b>Наличными</b><small>при получении</small></div>
+  </div>
+  <p class="meta" id="coPayNote"></p>
+  <label class="fl">Комментарий к заказу</label>
+  <textarea class="in" id="coComment" rows="2" placeholder="Не обязательно"></textarea>
+  <div id="coSum" style="margin-top:12px"></div>
+  <label class="chk"><input type="checkbox" id="pdConsent"> Согласен на обработку персональных данных для оформления заказа</label>
+  <button class="bigbtn" id="coSubmit" type="button">Оформить заказ</button>
+</section>
+
+<!-- успех -->
+<section class="sheet" id="sSheet" aria-label="Заказ оформлен">
+  <button class="xbtn" data-close type="button" aria-label="Закрыть">✕</button>
+  <div id="sContent"></div>
+</section>
+
+<!-- отслеживание -->
+<section class="sheet" id="tSheet" aria-label="Мой заказ">
+  <button class="xbtn" data-close type="button" aria-label="Закрыть">✕</button>
+  <h2>Мой заказ</h2>
+  <p class="meta">Номер заказа — на экране подтверждения, телефон — тот, что вы указывали.</p>
+  <div class="grid2">
+    <div><label class="fl">Номер заказа</label><input class="in" id="tNumber" inputmode="numeric"></div>
+    <div><label class="fl">Телефон</label><input class="in" id="tPhone" type="tel"></div>
+  </div>
+  <button class="bigbtn" id="tFind" type="button">Показать статус</button>
+  <div class="err" id="tErr"></div>
+  <div id="tContent"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+const digits = s => (s||"").replace(/\D/g,"");
+const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let MENU = {categories:[], products:[], settings:{}};
+let byId = {};
+let cart = [];
+let curCat = "all", hitsOnly = false, query = "";
+try { cart = JSON.parse(localStorage.getItem("sh1_cart")||"[]"); } catch(e){ cart=[]; }
+
+const STATUS_STEPS = [
+  ["received","Отправлен"],["confirmed","Подтверждён"],["cooking","Готовится на мангале"],
+  ["packing","Упаковывается"],["courier","Передан курьеру"],["delivered","Доставлен"]
+];
+const STATUS_ALL = STATUS_STEPS.concat([["cancelled","Отменён"]]);
+const REC = {
+  shashlyk:["lavash","sous-shashlychnyy","sous-belyy","ovoshi-mangal"],
+  lyulya:["lavash","sous-shashlychnyy","sous-belyy","ovoshi-mangal"],
+  sets:["lavash","sous-shashlychnyy","napitki","tan"],
+  shaurma:["kartofel-fri","kola-zhb","tan"],
+  ryba:["ovoshi-mangal","salat-letniy"],
+  ovoshi:["sous-belyy","salat-letniy"],
+  salaty:["svinina-sheyka","lyulya-baranina","lavash"],
+  kshash:["svinina-sheyka","lyulya-govyadina"],
+  napitki:["shaurma-kurica-srednyaya"]
+};
+
+async function api(path, opts={}){
+  const r = await fetch(path, Object.assign({headers:{"Content-Type":"application/json"}}, opts));
+  const j = await r.json().catch(()=>({error:"Сервер вернул неожиданный ответ"}));
+  if(!r.ok) throw new Error(j.error || ("HTTP "+r.status));
+  return j;
+}
+function admApi(path, opts={}){
+  const pin = sessionStorage.getItem("sh1_pin")||"";
+  opts.headers = Object.assign({"Content-Type":"application/json","X-Admin-Pin":pin}, opts.headers||{});
+  return api(path, opts);
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function saveCart(){ localStorage.setItem("sh1_cart", JSON.stringify(cart)); renderCartBar(); }
+function prod(id){ return byId[id]; }
+function priceLine(it){
+  const p = prod(it.pid); if(!p) return 0;
+  let sum = p.unit==="100g" ? p.price*it.qty/100 : p.price*it.qty;
+  (it.extras||[]).forEach(e=>{ const ep=prod(e.pid); if(ep) sum += ep.price*e.qty; });
+  return sum;
+}
+function cartSubtotal(){ return cart.reduce((s,it)=>s+priceLine(it),0); }
+function cartCount(){ return cart.reduce((s,it)=>s+(it.qty>0? (prod(it.pid)&&prod(it.pid).unit==="100g"? it.qty/100 : it.qty):0),0); }
+
+/* ---------- загрузка меню ---------- */
+async function loadMenu(){
+  try{
+    MENU = await api("/api/menu");
+    byId = {}; MENU.products.forEach(p=>byId[p.id]=p);
+    applySettings(); renderCats(); renderGrid();
+  }catch(e){
+    const el = $("#menuErr"); el.style.display="block";
+    el.textContent = "Не удалось загрузить меню: " + e.message + ". Попробуйте обновить страницу.";
+  }
+  renderCartBar();
+}
+function applySettings(){
+  const s = MENU.settings||{};
+  $("#chipFree").textContent = `Доставка от ${fmt(s.freeFrom||2500).replace(" ₽","")} ₽ — бесплатно`;
+  $("#chipHours").textContent = s.hours || "";
+  $("#hdrPhone").textContent = s.phone || "";
+  $("#hdrPhone").href = "tel:" + digits(s.phone);
+  $("#footAddr").textContent = s.pickupAddress || "";
+  $("#footHours").textContent = s.hours || "";
+  $("#footPhone").textContent = s.phone || "";
+  $("#footPhone").href = "tel:" + digits(s.phone);
+  $("#footPay").textContent = s.paymentNote || "";
+  $("#coPickupAddr").textContent = s.pickupAddress || "";
+  $("#coPayNote").textContent = s.paymentNote || "";
+}
+function renderCats(){
+  const chips = [{id:"all", name:"Все блюда"}].concat(MENU.categories);
+  $("#catChips").innerHTML = chips.map(c=>
+    `<button class="catchip ${curCat===c.id?"on":""}" data-cat="${c.id}" type="button">${esc(c.name)}</button>`).join("");
+  $$("#catChips .catchip").forEach(b=>b.onclick=()=>{ curCat=b.dataset.cat; renderCats(); renderGrid(); });
+}
+function priceLabel(p){
+  return p.unit==="100g" ? `${fmt(p.price)}<small>за 100 г · мин. ${p.min} г</small>` : fmt(p.price);
+}
+function renderGrid(){
+  const q = query.trim().toLowerCase();
+  const list = MENU.products.filter(p =>
+    (curCat==="all" || p.category===curCat) &&
+    (!hitsOnly || p.hit) &&
+    (!q || (p.name+" "+p.descr+" "+p.composition).toLowerCase().includes(q))
+  );
+  $("#emptyRes").classList.toggle("hidden", list.length>0);
+  $("#grid").innerHTML = list.map(p=>`
+    <article class="card">
+      <div class="ph" data-open="${p.id}">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+        ${p.hit?'<span class="b-hit">★ Хит</span>':''}
+        ${p.temp_photo?'<span class="b-temp">Временное фото</span>':''}
+      </div>
+      <div class="bd">
+        <h3 data-open="${p.id}">${esc(p.name)}</h3>
+        <div class="wt">${esc(p.weight)}${p.unit==="100g"?" · продаётся по весу":""}</div>
+        <div class="ds">${esc(p.descr||p.composition)}</div>
+        <div class="ft">
+          <div class="price">${priceLabel(p)}</div>
+          <button class="addbtn" data-quick="${p.id}" type="button">В корзину</button>
+        </div>
+      </div>
+    </article>`).join("");
+  $$("[data-open]").forEach(el=>el.onclick=()=>openProduct(el.dataset.open));
+  $$("[data-quick]").forEach(el=>el.onclick=ev=>{ ev.stopPropagation(); quickAdd(el.dataset.quick); });
+}
+$("#searchInput").addEventListener("input", e=>{ query=e.target.value; renderGrid(); });
+$("#hitToggle").onclick = e=>{ hitsOnly=!hitsOnly; e.currentTarget.classList.toggle("on",hitsOnly); renderGrid(); };
+
+function quickAdd(pid){
+  const p = prod(pid);
+  addToCart({pid, qty: p.unit==="100g"? p.min : 1, extras:[], comment:""});
+  toast(`«${p.name}» — в корзине. Откройте карточку, чтобы выбрать вес и добавки.`);
+}
+function addToCart(item){
+  const sig = it => it.pid+"|"+it.qty+"|"+(it.extras||[]).map(e=>e.pid+":"+e.qty).sort().join(",");
+  const ex = cart.find(it=>sig(it)===sig(item) && (it.comment||"")===item.comment);
+  if(ex) ex.qty += item.qty;
+  else cart.push(item);
+  saveCart();
+}
+
+/* ---------- листы ---------- */
+function openSheet(id){ $("#overlay").classList.add("open"); $("#"+id).classList.add("open"); document.body.style.overflow="hidden"; }
+function closeSheets(){ $$(".sheet").forEach(s=>s.classList.remove("open")); $("#overlay").classList.remove("open"); document.body.style.overflow=""; if(trackTimer){clearInterval(trackTimer); trackTimer=null;} }
+$("#overlay").onclick = closeSheets;
+$$("[data-close]").forEach(b=>b.onclick=closeSheets);
+
+let sheetState = null;
+function openProduct(pid){
+  const p = prod(pid); if(!p) return;
+  sheetState = {pid, qty: p.unit==="100g"? Math.max(p.min,p.step) : 1, extras:{}, comment:""};
+  const extras = MENU.products.filter(x=>x.category==="kshash");
+  const rec = (REC[p.category]||[]).map(prod).filter(Boolean).filter(x=>x.id!==pid);
+  const baseTotal = () => {
+    let t = p.unit==="100g" ? p.price*sheetState.qty/100 : p.price*sheetState.qty;
+    Object.entries(sheetState.extras).forEach(([eid,n])=>{ if(n>0) t += prod(eid).price*n; });
+    return t;
+  };
+  $("#pContent").innerHTML = `
+    <button class="xbtn" data-close-p type="button" aria-label="Закрыть">✕</button>
+    <img class="ph-big" src="${esc(p.image)}" alt="${esc(p.name)}">
+    ${p.temp_photo?'<div class="meta">Временное фото — владелец заменит настоящим в админке.</div>':''}
+    <h2>${esc(p.name)}</h2>
+    <div class="meta">${esc(p.weight)}${p.unit==="100g"?` · ${fmt(p.price)} за 100 г · минимальный заказ ${p.min} г`:""}</div>
+    ${p.descr?`<p>${esc(p.descr)}</p>`:""}
+    <div class="comp"><b>Состав:</b> ${esc(p.composition||"—")}</div>
+    <label class="fl">${p.unit==="100g"?"Вес с мангала":"Количество"}</label>
+    <div class="qtyrow">
+      <button class="qbtn" id="qMinus" type="button">−</button>
+      <div class="qtyval" id="qVal"></div>
+      <button class="qbtn" id="qPlus" type="button">+</button>
+    </div>
+    ${extras.length?`<label class="fl">Добавьте к этому блюду</label>`+extras.map(e=>`
+      <label class="extra"><input type="checkbox" data-ex="${e.id}"> ${esc(e.name)} <span class="meta">${esc(e.weight)}</span><span class="ep">${fmt(e.price)}</span></label>`).join(""):""}
+    <label class="fl">Комментарий к этой позиции</label>
+    <input class="in" id="pComment" placeholder="Например: поострее, без лука, Натахтари — тархун">
+    ${rec.length?`<label class="fl">К этому блюду хорошо подойдёт</label><div class="rec">`+
+      rec.map(r=>`<button type="button" data-rec="${r.id}">${esc(r.name)} · ${fmt(r.price)}</button>`).join("")+`</div>`:""}
+    <button class="bigbtn" id="pAdd" type="button"></button>`;
+  const upd = ()=>{
+    $("#qVal").textContent = p.unit==="100g" ? `${sheetState.qty} г · ${fmt(p.price*sheetState.qty/100)}` : `${sheetState.qty} шт.`;
+    $("#pAdd").textContent = `В корзину · ${fmt(baseTotal())}`;
+  };
+  $("#qMinus").onclick = ()=>{
+    if(p.unit==="100g") sheetState.qty = Math.max(p.min, sheetState.qty - p.step);
+    else sheetState.qty = Math.max(1, sheetState.qty - 1);
+    upd();
+  };
+  $("#qPlus").onclick = ()=>{
+    sheetState.qty += p.unit==="100g" ? p.step : 1;
+    upd();
+  };
+  $$("[data-ex]").forEach(cb=>cb.onchange=()=>{
+    sheetState.extras[cb.dataset.ex] = cb.checked?1:0; upd();
+  });
+  $$("[data-rec]").forEach(b=>b.onclick=()=>{ quickAdd(b.dataset.rec); });
+  $("#pAdd").onclick = ()=>{
+    const extrasArr = Object.entries(sheetState.extras).filter(([,n])=>n>0).map(([eid,n])=>({pid:eid,qty:n}));
+    addToCart({pid, qty:sheetState.qty, extras:extrasArr, comment:($("#pComment").value||"").trim()});
+    closeSheets(); toast(`${p.name} добавлено в корзину`);
+  };
+  upd();
+  openSheet("pSheet");
+  $("[data-close-p]").onclick = closeSheets;
+}
+
+/* ---------- корзина ---------- */
+function renderCartBar(){
+  const bar = $("#cartBar");
+  const n = cart.length;
+  bar.classList.toggle("show", n>0);
+  $("#cartBarText").textContent = `Корзина · ${n} поз. · ${fmt(cartSubtotal())}`;
+}
+$("#cartBar").onclick = ()=>openCart();
+$("#btnHeroCart").onclick = ()=>openCart();
+
+function openCart(){
+  const c = $("#cContent");
+  if(!cart.length){
+    c.innerHTML = `<button class="xbtn" data-close-c type="button">✕</button>
+      <div class="empty"><img src="/assets/mascot.png" alt="">
+      <p><b>Пока пусто.</b><br>Мастер уже разжёг мангал — добавьте что-нибудь из меню.</p></div>
+      <button class="bigbtn" id="cToMenu" type="button">Открыть меню</button>`;
+    $("[data-close-c]").onclick = closeSheets;
+    $("#cToMenu").onclick = ()=>{ closeSheets(); document.querySelector("#catalog").scrollIntoView({behavior:"smooth"}); };
+    openSheet("cSheet"); return;
+  }
+  const sub = cartSubtotal();
+  const freeFrom = MENU.settings.freeFrom||2500;
+  const left = Math.max(0, freeFrom - sub);
+  const pct = Math.min(100, sub/freeFrom*100);
+  const extras = MENU.products.filter(p=>p.category==="kshash");
+  c.innerHTML = `
+    <button class="xbtn" data-close-c type="button">✕</button>
+    <h2>Ваша корзина</h2>
+    <div class="prog"><i style="width:${pct}%"></i></div>
+    <div class="meta">${left>0?`До бесплатной доставки не хватает <b style="color:var(--cream)">${fmt(left)}</b>`:"🎉 Доставка бесплатная!"}</div>
+    ${cart.map((it,i)=>{ const p=prod(it.pid); if(!p) return "";
+      const exTxt = (it.extras||[]).map(e=>{const ep=prod(e.pid); return ep?`${ep.name} × ${e.qty}`:"";}).filter(Boolean).join(", ");
+      return `<div class="cline">
+        <div class="nm">${esc(p.name)}</div>
+        ${exTxt?`<div class="ex">+ ${esc(exTxt)}</div>`:""}
+        ${it.comment?`<div class="ex">«${esc(it.comment)}»</div>`:""}
+        <div class="crow">
+          <button class="qbtn" data-dec="${i}" type="button">−</button>
+          <div class="qtyval">${p.unit==="100g"? it.qty+" г" : it.qty+" шт."}</div>
+          <button class="qbtn" data-inc="${i}" type="button">+</button>
+          <span class="tp">${fmt(priceLine(it))}</span>
+        </div>
+        <input class="in" data-com="${i}" style="margin-top:8px" placeholder="Комментарий к позиции" value="${esc(it.comment||"")}">
+        <button class="rmbtn" data-rm="${i}" type="button">Убрать позицию</button>
+      </div>`; }).join("")}
+    <label class="fl">К столу не помешает</label>
+    <div class="rec">${extras.map(e=>`<button type="button" data-addex="${e.id}">+ ${esc(e.name)} · ${fmt(e.price)}</button>`).join("")}</div>
+    <div class="sumline" style="margin-top:12px"><span>Блюда и добавки</span><b>${fmt(sub)}</b></div>
+    <div class="sumline meta"><span>Доставка</span><span>${left>0?"точную стоимость назовёт оператор при подтверждении":"бесплатно"}</span></div>
+    <button class="bigbtn" id="cCheckout" type="button">Оформить заказ · ${fmt(sub)}</button>`;
+    $("[data-close-c]").onclick = closeSheets;
+  $$("[data-dec]").forEach(b=>b.onclick=()=>{ const it=cart[+b.dataset.dec]; const p=prod(it.pid);
+    if(p.unit==="100g"){ it.qty-=p.step; if(it.qty<p.min) cart.splice(+b.dataset.dec,1); }
+    else { it.qty-=1; if(it.qty<1) cart.splice(+b.dataset.dec,1); }
+    saveCart(); openCart(); });
+  $$("[data-inc]").forEach(b=>b.onclick=()=>{ const it=cart[+b.dataset.inc]; const p=prod(it.pid);
+    it.qty += p.unit==="100g"? p.step : 1; saveCart(); openCart(); });
+  $$("[data-rm]").forEach(b=>b.onclick=()=>{ cart.splice(+b.dataset.rm,1); saveCart(); openCart(); });
+  $$("[data-com]").forEach(inp=>inp.onchange=()=>{ cart[+inp.dataset.com].comment = inp.value.trim(); saveCart(); });
+  $$("[data-addex]").forEach(b=>b.onclick=()=>{ addToCart({pid:b.dataset.addex, qty:1, extras:[], comment:""}); openCart(); });
+  $("#cCheckout").onclick = ()=>{ closeSheets(); openCheckout(); };
+  openSheet("cSheet");
+}
+
+/* ---------- оформление ---------- */
+let coFul = "delivery", coPay = "card_on_delivery";
+function coCalc(){
+  const sub = cartSubtotal();
+  const freeFrom = MENU.settings.freeFrom||2500;
+  let feeTxt = "—", total = sub;
+  if(coFul==="pickup") feeTxt = "Самовывоз — 0 ₽";
+  else if(sub>=freeFrom) feeTxt = "Бесплатно (от "+fmt(freeFrom)+")";
+  else feeTxt = "Уточнит оператор при подтверждении";
+  $("#coSum").innerHTML = `
+    <div class="sumline"><span>Блюда и добавки</span><span>${fmt(sub)}</span></div>
+    <div class="sumline"><span>Доставка</span><span>${feeTxt}</span></div>
+    <div class="sumline tot"><span>Итого к оплате при получении</span><span>${fmt(total)}</span></div>
+    ${coFul==="delivery"&&sub<freeFrom?`<div class="meta">До бесплатной доставки не хватает ${fmt(freeFrom-sub)}.</div>`:""}`;
+}
+function openCheckout(){
+  if(!cart.length){ toast("Корзина пуста"); return; }
+  coFul = "delivery"; coPay = "card_on_delivery";
+  $$("#fulCards .rcard").forEach(r=>r.classList.toggle("on", r.dataset.ful===coFul));
+  $$("#payCards .rcard").forEach(r=>r.classList.toggle("on", r.dataset.pay===coPay));
+  $("#addrBlock").classList.remove("hidden");
+  $("#coErr").style.display="none";
+  coCalc();
+  openSheet("coSheet");
+}
+$$("#fulCards .rcard").forEach(r=>r.onclick=()=>{
+  coFul = r.dataset.ful;
+  $$("#fulCards .rcard").forEach(x=>x.classList.toggle("on", x===r));
+  $("#addrBlock").classList.toggle("hidden", coFul==="pickup");
+  coCalc();
+});
+$$("#payCards .rcard").forEach(r=>r.onclick=()=>{
+  coPay = r.dataset.pay;
+  $$("#payCards .rcard").forEach(x=>x.classList.toggle("on", x===r));
+});
+$("#coWhen").onchange = e=>{ $("#coTime").disabled = e.target.value!=="time"; };
+
+$("#coSubmit").onclick = async ()=>{
+  const err = $("#coErr");
+  const showErr = m=>{ err.textContent=m; err.style.display="block"; err.scrollIntoView({behavior:"smooth",block:"center"}); };
+  const name = $("#coName").value.trim();
+  const phone = $("#coPhone").value.trim();
+  if(name.length<2) return showErr("Укажите ваше имя.");
+  if(digits(phone).length<10) return showErr("Укажите телефон полностью — оператор перезвонит для подтверждения.");
+  if(!$("#pdConsent").checked) return showErr("Нужно согласие на обработку персональных данных.");
+  const addr = {
+    street: $("#adStreet").value.trim(), house: $("#adHouse").value.trim(),
+    flat: $("#adFlat").value.trim(), entrance: $("#adEnt").value.trim(),
+    floor: $("#adFloor").value.trim(), intercom: $("#adInter").value.trim(),
+    courierComment: $("#adComment").value.trim()
+  };
+  if(coFul==="delivery" && (!addr.street || !addr.house)) return showErr("Для доставки укажите улицу и номер дома.");
+  let desired = "Как можно скорее";
+  if($("#coWhen").value==="time") desired = "Сегодня в " + $("#coTime").value;
+  const btn = $("#coSubmit"); btn.disabled = true; btn.textContent = "Отправляем на мангал…";
+  try{
+    const j = await api("/api/orders", {method:"POST", body: JSON.stringify({
+      customer:{name, phone}, fulfillment:coFul, address:addr,
+      comment: $("#coComment").value.trim(), desiredTime: desired, payment: coPay,
+      items: cart.map(it=>({pid:it.pid, qty:it.qty, extras:it.extras||[], comment:it.comment||""}))
+    })});
+    cart = []; saveCart();
+    localStorage.setItem("sh1_last", JSON.stringify({number:j.order.number, phone}));
+    $("#tNumber").value = j.order.number; $("#tPhone").value = phone;
+    closeSheets();
+    showSuccess(j.order);
+  }catch(e){
+    showErr(e.message||"Не удалось оформить заказ");
+  }finally{
+    btn.disabled = false; btn.textContent = "Оформить заказ";
+  }
+};
+
+function stepsHtml(order){
+  if(order.status==="cancelled") return `<div class="comp" style="border-color:#7a2b20">Заказ отменён. Если это ошибка — позвоните нам: ${esc((MENU.settings.phone||""))}.</div>`;
+  const idx = STATUS_STEPS.findIndex(s=>s[0]===order.status);
+  return `<div class="steps">` + STATUS_STEPS.map((s,i)=>`
+    <div class="step ${i<idx?"done":i===idx?"cur":""}">
+      <span class="dot">${i<idx?"✓":i+1}</span>
+      <span>${s[1]}</span>
+      ${i===idx?'<img class="tm" src="/assets/mascot.png" alt="Мастер ведёт заказ">':""}
+    </div>`).join("") + `</div>`;
+}
+function showSuccess(order){
+  const feeTxt = order.fulfillment==="pickup" ? "Самовывоз" : (order.delivery_fee_tbd ? "стоимость доставки уточнит оператор" : "доставка бесплатная");
+  $("#sContent").innerHTML = `
+    <div style="text-align:center">
+      <img src="/assets/mascot.png" alt="Мастер доволен" style="width:140px">
+      <h2>Заказ №${esc(order.number)} принят!</h2>
+      <p>Мастер уже смотрит на мангал. Оператор перезвонит для подтверждения${order.fulfillment==="pickup"?" и предупредит, когда можно забирать":", время доставки согласую с вами по телефону"}.</p>
+      <div class="comp" style="text-align:left">
+        ${order.items.map(i=>`<div class="sumline"><span>${esc(i.name)} · ${esc(i.qty_label)}</span><span>${fmt(i.total)}</span></div>`).join("")}
+        <div class="sumline"><span>Доставка</span><span>${feeTxt}</span></div>
+        <div class="sumline tot"><span>Итого</span><span>${fmt(order.items.reduce((s,i)=>s+i.total,0))} ₽ ориентировочно</span></div>
+      </div>
+      ${stepsHtml(order)}
+      <button class="bigbtn" id="sTrack" type="button">Отслеживать заказ</button>
+      <button class="bigbtn ghost" id="sContinue" type="button">Продолжить покупки</button>
+    </div>`;
+  $("#sTrack").onclick = ()=>{ closeSheets(); openTrack(); };
+  $("#sContinue").onclick = closeSheets;
+  openSheet("sSheet");
+  $("#mascotBubble").textContent = "Заказ принят — мангал греется!";
+}
+
+/* ---------- отслеживание ---------- */
+let trackTimer = null, trackData = null;
+function openTrack(){
+  const last = JSON.parse(localStorage.getItem("sh1_last")||"null");
+  if(last){ $("#tNumber").value = last.number||""; $("#tPhone").value = last.phone||""; }
+  $("#tErr").style.display="none";
+  openSheet("tSheet");
+  if($("#tNumber").value && $("#tPhone").value) doTrack();
+}
+async function doTrack(){
+  const err = $("#tErr"); err.style.display="none";
+  try{
+    const j = await api(`/api/orders/track?number=${encodeURIComponent($("#tNumber").value.trim())}&phone=${encodeURIComponent($("#tPhone").value.trim())}`);
+    trackData = j.order;
+    $("#tContent").innerHTML = `
+      <div class="comp">
+        <b>Заказ №${esc(j.order.number)}</b> · ${esc(j.order.status_label)}<br>
+        <span class="meta">${j.order.fulfillment==="pickup"?"Самовывоз: "+esc(MENU.settings.pickupAddress||""):"Доставка курьером"} · ${esc(j.order.desired_time||"")}</span>
+        <div style="margin-top:6px">${j.order.items.map(i=>`• ${esc(i.name)} — ${esc(i.qty_label)}`).join("<br>")}</div>
+      </div>
+      ${stepsHtml(j.order)}
+      <p class="meta">Страница обновляется сама каждые 15 секунд.</p>`;
+    clearInterval(trackTimer);
+    trackTimer = setInterval(doTrack, 15000);
+  }catch(e){ err.textContent = e.message; err.style.display="block"; }
+}
+$("#tFind").onclick = doTrack;
+$("#btnTrack").onclick = openTrack;
+
+/* ---------- АДМИНКА ---------- */
+let admLoaded = false, lastOrderId = 0, admFilter = "active", admPoll = null;
+function showAdmin(){
+  $("#homeView").style.display="none";
+  $("#adminView").style.display="block";
+  window.scrollTo(0,0);
+  if(sessionStorage.getItem("sh1_pin")){ $("#admLogin").classList.add("hidden"); $("#admPanel").classList.remove("hidden"); bootAdmin(); }
+}
+function showHome(){ $("#adminView").style.display="none"; $("#homeView").style.display=""; clearInterval(admPoll); }
+$("#btnAdmin").onclick = showAdmin;
+$("#btnBackHome").onclick = showHome;
+$("#btnLogout").onclick = ()=>{ sessionStorage.removeItem("sh1_pin"); location.reload(); };
+
+$("#pinBtn").onclick = async ()=>{
+  const pin = $("#pinInput").value.trim();
+  sessionStorage.setItem("sh1_pin", pin);
+  try{
+    await admApi("/api/admin/session");
+    $("#pinErr").style.display="none";
+    $("#admLogin").classList.add("hidden"); $("#admPanel").classList.remove("hidden");
+    bootAdmin();
+  }catch(e){
+    const el=$("#pinErr"); el.textContent="Неверный PIN"; el.style.display="block";
+    sessionStorage.removeItem("sh1_pin");
+  }
+};
+
+$$(".tab").forEach(t=>t.onclick=()=>{
+  $$(".tab").forEach(x=>x.classList.toggle("on", x===t));
+  ["orders","menu","settings","stats"].forEach(k=>$("#tab-"+k).classList.toggle("hidden", k!==t.dataset.tab));
+});
+
+async function bootAdmin(){
+  await loadMenu();
+  await Promise.all([loadStats(), loadOrders(), loadProducts(), loadSettings()]);
+  if(!admLoaded){
+    admLoaded = true;
+    admPoll = setInterval(async ()=>{
+      if($("#adminView").style.display!=="block") return;
+      try{ await loadOrders(true); }catch(e){}
+    }, 12000);
+  }
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.22].forEach(off=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.08;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime+off); o.stop(ctx.currentTime+off+0.15);
+    });
+  }catch(e){}
+}
+
+async function loadStats(){
+  const j = await admApi("/api/admin/stats");
+  const s = j;
+  $("#admStats").innerHTML = [
+    ["Новых заказов", s.new],["В работе", s.inwork],
+    ["Заказов сегодня", s.todayCount],["Выручка сегодня", fmt(s.revenueToday)],
+    ["Средний чек сегодня", s.avgCheck?fmt(s.avgCheck):"—"],["Отменено всего", s.cancelled]
+  ].map(([l,n])=>`<div class="acard"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  $("#popularList").innerHTML = s.popular.length? s.popular.map((p,i)=>`<div class="sumline"><span>${i+1}. ${esc(p.name)}</span><b>${Math.round(p.qty*10)/10}</b></div>`).join("") : `<p class="meta">Пока нет данных.</p>`;
+  const mx = Math.max(1, ...s.last7.map(d=>d.count));
+  $("#bars7").innerHTML = s.last7.map(d=>`<div class="bar" style="height:${Math.max(6,d.count/mx*100)}%"><span>${esc(d.date.slice(5))}<br>${d.count}</span></div>`).join("") +
+    s.last7.map(d=>`<div class="meta" style="flex:1;text-align:center">${fmt(d.revenue)}</div>`).join("").replaceAll('<div class="meta" style="flex:1;text-align:center">','<div class="meta" style="flex:1;text-align:center">');
+}
+
+const ORD_FILTERS = [["active","В работе"],["new","Новые"],["all","Все"],["cancelled","Отменённые"]];
+function renderOrdFilters(){
+  $("#ordFilters").innerHTML = ORD_FILTERS.map(([k,l])=>`<button class="catchip ${admFilter===k?"on":""}" data-of="${k}" type="button">${l}</button>`).join("");
+  $$("[data-of]").forEach(b=>b.onclick=()=>{ admFilter=b.dataset.of; renderOrdFilters(); loadOrders(); });
+}
+async function loadOrders(silent){
+  const j = await admApi("/api/admin/orders");
+  let orders = j.orders||[];
+  const maxId = orders.reduce((m,o)=>Math.max(m,o.id),0);
+  if(silent && lastOrderId && maxId>lastOrderId){
+    const fresh = orders.find(o=>o.id===maxId);
+    const b = $("#newBanner");
+    b.style.display="block"; b.textContent = `🔔 Новый заказ №${fresh.number} на ${fmt(fresh.total)} — ${esc(fresh.name)}`;
+    beep();
+    setTimeout(()=>b.style.display="none", 9000);
+  }
+  lastOrderId = maxId;
+  renderOrdFilters();
+  const filtered = orders.filter(o=>{
+    if(admFilter==="all") return true;
+    if(admFilter==="new") return o.status==="received";
+    if(admFilter==="cancelled") return o.status==="cancelled";
+    return o.status!=="cancelled" && o.status!=="delivered";
+  });
+  $("#admOrders").innerHTML = filtered.length? filtered.map(o=>orderCard(o)).join("") : `<div class="empty"><img src="/assets/mascot.png" alt=""><p><b>Заказов пока нет.</b><br>Как только клиент оформит заказ на сайте — он появится здесь со звуком.</p></div>`;
+  bindOrderCards(orders);
+}
+function addrStr(o){
+  const a = o.address||{};
+  if(o.fulfillment==="pickup") return "Самовывоз · " + (MENU.settings.pickupAddress||"");
+  return ["ул. "+(a.street||""), "д. "+(a.house||""), a.flat?"кв. "+a.flat:"", a.entrance?"подъезд "+a.entrance:"", a.floor?"эт. "+a.floor:"", a.intercom?"домофон "+a.intercom:""].filter(Boolean).join(", ") + (a.courierComment?` · курьеру: ${a.courierComment}`:"");
+}
+function orderCard(o){
+  const fresh = o.status==="received";
+  return `<div class="ocard ${fresh?"fresh":""}" data-oid="${o.id}">
+    <h4>Заказ №${esc(o.number)} ${fresh?'<span class="b-hit" style="position:static">НОВЫЙ</span>':""}</h4>
+    <div class="mut">${esc(o.created_at)} · ${o.fulfillment==="pickup"?"Самовывоз":"Доставка"} · ${esc(o.desired_time||"")} · ${esc(o.payment==="cash_on_delivery"?"Наличными":"Картой") + " при получении"}</div>
+    <div><b>${esc(o.name)}</b> · <a href="tel:${digits(o.phone)}">${esc(o.phone)}</a></div>
+    <div class="mut">${esc(addrStr(o))}</div>
+    <div class="items">${o.items.map(i=>`• <b>${esc(i.name)}</b> — ${esc(i.qty_label)}${i.comment?` <span class="mut">(«${esc(i.comment)}»)</span>`:""}${(i.extras||[]).map(e=>`<br>&nbsp;&nbsp;+ ${esc(e.name)} × ${e.qty}`).join("")}`).join("<br>")}
+      <div style="margin-top:6px"><b>${fmt(o.subtotal)}</b> · ${o.fulfillment==="pickup"?"самовывоз":(o.delivery_fee_tbd?"доставка уточняется оператором":(o.delivery_fee===0?"доставка бесплатно":"доставка "+fmt(o.delivery_fee)))} · <b>Итого ${fmt(o.total)}</b></div>
+    </div>
+    ${o.comment?`<div class="mut">Комментарий: ${esc(o.comment)}</div>`:""}
+    <div class="mut">Статус: <b style="color:var(--cream)">${esc(o.status_label)}</b>${o.status==="cancelled"&&o.cancel_reason?` · причина: ${esc(o.cancel_reason)}`:""}${o.cook_actual_min?` · готовка: ${o.cook_actual_min} мин`:""}</div>
+    <label class="fl">Сменить статус</label>
+    <select class="in" data-st="${o.id}">${STATUS_ALL.map(([k,l])=>`<option value="${k}" ${o.status===k?"selected":""}>${l}</option>`).join("")}</select>
+    <div data-cancelrow="${o.id}" class="hidden">
+      <input class="in" data-reason="${o.id}" style="margin-top:8px" placeholder="Причина отмены (для журнала)">
+    </div>
+    <div class="btnrow">
+      ${o.status==="received"?`<button class="sbtn acc" data-act="confirm" data-id="${o.id}" type="button">Подтвердить</button>`:""}
+      <button class="sbtn" data-act="next" data-id="${o.id}" type="button">Следующий статус</button>
+      <button class="sbtn dng" data-act="cancel" data-id="${o.id}" type="button">Отменить заказ</button>
+    </div>
+    <label class="fl">Внутренний комментарий (клиент не видит)</label>
+    <textarea class="in" data-icom="${o.id}" rows="2">${esc(o.internal_comment||"")}</textarea>
+    <div class="btnrow">
+      <button class="sbtn" data-act="icom" data-id="${o.id}" type="button">Сохранить комментарий</button>
+      <input class="in" data-cook="${o.id}" style="width:120px" type="number" min="1" placeholder="мин готовки" value="${o.cook_actual_min||""}">
+      <button class="sbtn" data-act="cook" data-id="${o.id}" type="button">Факт готовки</button>
+    </div>
+    <div class="mut" style="margin-top:8px">${(o.history||[]).map(h=>`${esc(h.created_at.slice(11))} — ${esc((STATUS_ALL.find(s=>s[0]===h.status)||[])[1]||h.status)}`).join(" · ")}</div>
+  </div>`;
+}
+function bindOrderCards(orders){
+  $$("[data-st]").forEach(sel=>{
+    sel.onchange = async ()=>{
+      const oid = +sel.dataset.st, st = sel.value;
+      const row = document.querySelector(`[data-cancelrow="${oid}"]`);
+      if(st==="cancelled"){
+        row.classList.remove("hidden");
+        toast("Укажите причину отмены и нажмите «Отменить заказ»");
+        return;
+      }
+      await setOrderStatus(oid, st, "");
+    };
+  });
+  $$("[data-act]").forEach(b=>b.onclick = async ()=>{
+    const oid = +b.dataset.id, act = b.dataset.act;
+    const o = orders.find(x=>x.id===oid); if(!o) return;
+    if(act==="confirm") await setOrderStatus(oid, "confirmed", "");
+    if(act==="next"){
+      const idx = STATUS_STEPS.findIndex(s=>s[0]===o.status);
+      if(idx>=0 && idx<STATUS_STEPS.length-1) await setOrderStatus(oid, STATUS_STEPS[idx+1][0], "");
+      else toast("Заказ уже на последнем статусе");
+    }
+    if(act==="cancel"){
+      const row = document.querySelector(`[data-cancelrow="${oid}"]`);
+      row.classList.remove("hidden");
+      const reason = (document.querySelector(`[data-reason="${oid}"]`).value||"").trim();
+      if(!reason){ toast("Сначала укажите причину отмены"); return; }
+      await admApi(`/api/admin/orders/${oid}/cancel`, {method:"POST", body:JSON.stringify({reason})});
+      refreshAfterOrder();
+    }
+    if(act==="icom"){
+      await admApi(`/api/admin/orders/${oid}/fields`, {method:"POST", body:JSON.stringify({internal_comment: document.querySelector(`[data-icom="${oid}"]`).value})});
+      toast("Комментарий сохранён");
+    }
+    if(act==="cook"){
+      const v = document.querySelector(`[data-cook="${oid}"]`).value;
+      await admApi(`/api/admin/orders/${oid}/fields`, {method:"POST", body:JSON.stringify({cook_actual_min: v||null})});
+      toast("Фактическое время готовки сохранено");
+      refreshAfterOrder();
+    }
+  });
+}
+async function setOrderStatus(oid, status, note){
+  await admApi(`/api/admin/orders/${oid}/status`, {method:"POST", body:JSON.stringify({status, note})});
+  refreshAfterOrder();
+}
+async function refreshAfterOrder(){ await loadOrders(); await loadStats(); }
+
+/* меню в админке */
+let admProducts = [], editingId = null;
+async function loadProducts(){
+  const j = await admApi("/api/admin/products");
+  admProducts = j.products||[];
+  const cats = j.categories||MENU.categories;
+  $("#fCat").innerHTML = cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  $("#prodSelect").innerHTML = `<option value="">— выберите блюдо —</option>` +
+    admProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · ${fmt(p.price)}${p.available?"":" (скрыто)"}</option>`).join("");
+}
+function fillProdForm(p){
+  editingId = p? p.id : null;
+  $("#fName").value = p? p.name : "";
+  $("#fCat").value = p? p.category : "sets";
+  $("#fPrice").value = p? p.price : "";
+  $("#fWeight").value = p? p.weight : "";
+  $("#fUnit").value = p? p.unit : "pc";
+  $("#fMin").value = p? p.min : 1;
+  $("#fStep").value = p? p.step : 1;
+  $("#fDescr").value = p? (p.descr||"") : "";
+  $("#fComp").value = p? (p.composition||"") : "";
+  $("#fImg").value = p? (p.image||"") : "";
+  $("#fTemp").checked = p? !!p.temp_photo : true;
+  $("#fHit").checked = p? !!p.hit : false;
+  $("#fAvail").checked = p? !!p.available : true;
+  $("#prodErr").style.display="none";
+}
+$("#prodSelect").onchange = e=>{
+  const p = admProducts.find(x=>x.id===e.target.value);
+  if(p) fillProdForm(p);
+};
+$("#btnNewProd").onclick = ()=>{ $("#prodSelect").value=""; fillProdForm(null); };
+$("#fImgFile").onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = async ()=>{
+    try{
+      const data = String(rd.result).split(",")[1];
+      const j = await admApi("/api/admin/upload", {method:"POST", body:JSON.stringify({name:f.name, data})});
+      $("#fImg").value = j.url; $("#fTemp").checked = false;
+      toast("Фото загружено");
+    }catch(err){ toast(err.message); }
+  };
+  rd.readAsDataURL(f);
+};
+$("#btnSaveProd").onclick = async ()=>{
+  const err = $("#prodErr");
+  const body = {
+    name: $("#fName").value.trim(), category: $("#fCat").value,
+    price: parseFloat($("#fPrice").value), weight: $("#fWeight").value.trim(),
+    unit: $("#fUnit").value, min: parseFloat($("#fMin").value)||1, step: parseFloat($("#fStep").value)||1,
+    descr: $("#fDescr").value, composition: $("#fComp").value,
+    image: $("#fImg").value.trim(), temp_photo: $("#fTemp").checked,
+    hit: $("#fHit").checked, available: $("#fAvail").checked
+  };
+  try{
+    if(editingId) await admApi(`/api/admin/products/${editingId}`, {method:"PUT", body:JSON.stringify(body)});
+    else await admApi("/api/admin/products", {method:"POST", body:JSON.stringify(body)});
+    toast("Блюдо сохранено");
+    await loadProducts(); await loadMenu();
+    if(editingId) $("#prodSelect").value = editingId;
+  }catch(e){ err.textContent=e.message; err.style.display="block"; }
+};
+let delArm = false;
+$("#btnDelProd").onclick = async ()=>{
+  if(!editingId){ toast("Сначала выберите блюдо"); return; }
+  if(!delArm){ delArm = true; $("#btnDelProd").textContent = "Точно удалить? Нажмите ещё раз"; setTimeout(()=>{delArm=false; $("#btnDelProd").textContent="Удалить блюдо";}, 4000); return; }
+  await admApi(`/api/admin/products/${editingId}`, {method:"DELETE"});
+  delArm = false; $("#btnDelProd").textContent = "Удалить блюдо";
+  toast("Блюдо удалено"); fillProdForm(null);
+  await loadProducts(); await loadMenu();
+};
+
+/* настройки в админке */
+async function loadSettings(){
+  const j = await admApi("/api/admin/settings");
+  const s = j.settings||{};
+  $("#sName").value = s.name||""; $("#sPhone").value = s.phone||"";
+  $("#sAddr").value = s.pickupAddress||""; $("#sHours").value = s.hours||"";
+  $("#sFree").value = s.freeFrom??""; $("#sCook").value = s.cookDefaultMin??"";
+  $("#sDelNote").value = s.deliveryNote||""; $("#sPayNote").value = s.paymentNote||"";
+  $("#tgStatus").innerHTML = j.telegram
+    ? "✅ <b>Подключён</b> — уведомления о заказах и статусах уходят в Telegram."
+    : "⚪ <b>Не подключён</b> — заказы приходят в админку, Telegram не настроен.";
+  const a = await admApi("/api/admin/audit");
+  $("#auditList").innerHTML = (a.audit||[]).map(x=>`<div>${esc(x.created_at)} — ${esc(x.action)} ${esc(x.details||"")}</div>`).join("") || "Пусто.";
+}
+$("#btnSaveSettings").onclick = async ()=>{
+  const err = $("#setErr");
+  try{
+    await admApi("/api/admin/settings", {method:"PUT", body:JSON.stringify({
+      name: $("#sName").value, phone: $("#sPhone").value, pickupAddress: $("#sAddr").value,
+      hours: $("#sHours").value, freeFrom: parseFloat($("#sFree").value)||0,
+      cookDefaultMin: parseInt($("#sCook").value)||45,
+      deliveryNote: $("#sDelNote").value, paymentNote: $("#sPayNote").value
+    })});
+    toast("Настройки сохранены");
+    await loadMenu(); await loadSettings();
+  }catch(e){ err.textContent=e.message; err.style.display="block"; }
+};
+
+/* ---------- старт ---------- */
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(()=>{}); }
+if(location.hash === "#admin") showAdmin();
+loadMenu();
+</script>
+</body>
+</html>
