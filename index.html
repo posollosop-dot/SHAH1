@@ -166,10 +166,50 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
 .toast{position:fixed; left:50%; transform:translate(-50%,80px); bottom:24px; z-index:80; background:#fff3e0; color:#3a2410; font-weight:700; border-radius:999px; padding:12px 20px; opacity:0; transition:.25s; pointer-events:none; max-width:90vw; text-align:center}
 .toast.show{opacity:1; transform:translate(-50%,0)}
 .hidden{display:none!important}
+/* ===== светлая тема ===== */
+:root{--bg:#FFFBF5; --panel:#FFFFFF; --panel2:#FBF1E4; --line:#EDDCC4; --cream:#2C1D10; --muted:#8A7157; --acc2:#D97A26}
+header{background:rgba(255,251,245,.96)}
+.card{box-shadow:0 4px 18px rgba(60,35,10,.07); cursor:pointer}
+.card .ds{color:#6E5741}
+.hero h1{color:#FFF7EA}
+.hero p.sub{color:#FFEED6}
+.hero-shade{background:linear-gradient(180deg,rgba(43,24,8,.40),rgba(255,251,245,.95) 84%)}
+.chip{background:rgba(255,255,255,.94); color:#4A3016; border-color:#E7D3B4}
+.btn-ghost{background:rgba(255,255,255,.94); color:#8A3B12; border-color:#E7D3B4}
+.hero-mascot{cursor:pointer}
+.sheet{background:#FFFFFF}
+input.in,select.in,textarea.in{background:#FFFFFF}
+.rcard.on{background:#FFE7D2}
+.err{background:#FDECEA; border-color:#F0B9AE; color:#8E2F23}
+.sbtn.dng{background:#FDECEA; border-color:#F0B9AE; color:#8E2F23}
+.overlay{background:rgba(60,38,18,.45)}
+.cline{background:#FFFBF5}
+.ocard .items{background:#FFFBF5}
+.phic{display:none}
+/* QR-меню: логотип сверху, без рекламного hero */
+.qrhead{display:none; text-align:center; padding:28px 16px 8px}
+body.qrmode .qrhead{display:block}
+body.qrmode .hero{display:none}
+body.qrmode #btnAdmin{display:none}
+.qrhead img.logo-big{width:154px; height:154px; object-fit:cover; border-radius:30px; background:#FFF3E0; box-shadow:0 12px 28px rgba(60,35,10,.16)}
+.qrhead h1{margin:14px 0 4px; font-size:32px}
+.qrhead p{margin:2px 0; color:var(--muted)}
+.qrhead .qr-meta{font-weight:600; color:#4A3016}
+/* инфо-блок: контакты и условия */
+.info-grid{display:grid; gap:12px; margin:6px 0 14px}
+@media(min-width:760px){.info-grid{grid-template-columns:repeat(3,1fr)}}
+.info-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 4px 18px rgba(60,35,10,.06)}
+.info-card h3{margin:0 0 6px; font-size:17px}
+.info-card p{margin:0; color:#6E5741; font-size:14px}
+.info-cta{text-align:center; padding-bottom:34px}
 @media(max-width:640px){
-  #hdrPhone{display:none}
-  .brand{font-size:17px}
-  .hbtn{padding:8px 11px; font-size:13px}
+  .hbar{gap:7px}
+  .brand{font-size:16px; min-width:0}
+  .brand small{font-size:11px}
+  .hbtns{gap:6px}
+  .hbtn{padding:8px 10px; font-size:13px}
+  .phnum{display:none}
+  .phic{display:inline; font-size:16px}
 }
 </style>
 </head>
@@ -180,7 +220,7 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
     <img class="logo" src="/assets/mascot.png" alt="Маскот — мастер мангала">
     <div class="brand">Шашлычная №1<small>мангал · угли · Липецк</small></div>
     <div class="hbtns">
-      <a class="hbtn" id="hdrPhone" href="tel:+79102547799">Позвонить</a>
+      <a class="hbtn" id="hdrPhone" href="tel:+79102547799"><span class="phnum">Позвонить</span><span class="phic" aria-hidden="true">☎</span></a>
       <button class="hbtn" id="btnTrack" type="button">Мой заказ</button>
       <button class="hbtn main" id="btnAdmin" type="button">Админка</button>
     </div>
@@ -188,6 +228,12 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
 </header>
 
 <main id="homeView">
+  <div class="qrhead">
+    <img class="logo-big" src="/assets/mascot.png" alt="Шашлычная №1 — мастер мангала">
+    <h1>Шашлычная №1</h1>
+    <p>Меню · шашлык на углях · Липецк</p>
+    <p class="qr-meta" id="qrHeadMeta"></p>
+  </div>
   <section class="hero">
     <img class="hero-bg" src="/assets/food/hero.jpg" alt="Шашлык на живом мангале">
     <div class="hero-shade"></div>
@@ -206,7 +252,7 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
           <span class="chip" id="chipHours">Ежедневно 09:00–21:00</span>
         </div>
       </div>
-      <div class="hero-mascot">
+      <div class="hero-mascot" id="heroMascot" title="Нажмите — мастер что-нибудь скажет">
         <img src="/assets/mascot.png" alt="Мастер мангала">
         <div class="bubble" id="mascotBubble">С пылу, с жару — для тебя!</div>
       </div>
@@ -228,6 +274,15 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
       <p><b>Хм, такого на мангале нет.</b><br>Попробуйте другой запрос или категорию.</p>
     </div>
   </div>
+
+  <section class="wrap" aria-label="Контакты и условия">
+    <div class="info-grid">
+      <div class="info-card"><h3>Самовывоз</h3><p id="infoAddr"></p></div>
+      <div class="info-card"><h3>Доставка по Липецку</h3><p id="infoDel"></p></div>
+      <div class="info-card"><h3>Оплата</h3><p id="infoPay"></p></div>
+    </div>
+    <div class="info-cta"><a class="btn btn-acc" id="infoPhone" href="tel:+79102547799">Позвонить и заказать</a></div>
+  </section>
 
   <footer>
     <div class="wrap">
@@ -313,6 +368,17 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted)
         </div>
         <label class="fl">Примечание о доставке</label><textarea class="in" id="sDelNote" rows="3"></textarea>
         <label class="fl">Оплата</label><textarea class="in" id="sPayNote" rows="2"></textarea>
+        <label class="fl">Адрес сайта для QR-меню (домен, без /menu)</label>
+        <input class="in" id="sPublicUrl" placeholder="https://shashlik-lipetsk.ru">
+        <div class="ocard">
+          <h4>Меню по QR-коду</h4>
+          <p class="meta">QR ведёт на страницу меню: ваш домен + /menu (белое меню с логотипом сверху). После деплоя укажите здесь настоящий домен, сохраните настройки и скачайте новый QR для печати.</p>
+          <div style="text-align:center"><img id="qrPreview" alt="QR-код меню" style="width:190px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px"></div>
+          <div class="btnrow" style="justify-content:center">
+            <a class="sbtn acc" id="qrDownload" href="/api/qr.svg" download="qr-menu.svg" style="text-decoration:none">Скачать QR (SVG)</a>
+            <a class="sbtn" href="/qr-card.html" target="_blank" style="text-decoration:none">Карточка для печати</a>
+          </div>
+        </div>
         <button class="bigbtn" id="btnSaveSettings" type="button">Сохранить настройки</button>
         <div class="ocard">
           <h4>Telegram-уведомления персоналу</h4>
@@ -494,7 +560,8 @@ function applySettings(){
   const s = MENU.settings||{};
   $("#chipFree").textContent = `Доставка от ${fmt(s.freeFrom||2500).replace(" ₽","")} ₽ — бесплатно`;
   $("#chipHours").textContent = s.hours || "";
-  $("#hdrPhone").textContent = s.phone || "";
+  const _pn = $("#hdrPhone .phnum");
+  if(_pn) _pn.textContent = s.phone || "Позвонить";
   $("#hdrPhone").href = "tel:" + digits(s.phone);
   $("#footAddr").textContent = s.pickupAddress || "";
   $("#footHours").textContent = s.hours || "";
@@ -503,6 +570,12 @@ function applySettings(){
   $("#footPay").textContent = s.paymentNote || "";
   $("#coPickupAddr").textContent = s.pickupAddress || "";
   $("#coPayNote").textContent = s.paymentNote || "";
+  const ia=$("#infoAddr"), idl=$("#infoDel"), ip=$("#infoPay"), iph=$("#infoPhone"), qhm=$("#qrHeadMeta");
+  if(ia) ia.textContent = s.pickupAddress||"";
+  if(idl) idl.textContent = s.deliveryNote||"";
+  if(ip) ip.textContent = s.paymentNote||"";
+  if(iph){ iph.href = "tel:"+digits(s.phone); iph.textContent = "Позвонить и заказать · "+(s.phone||""); }
+  if(qhm) qhm.textContent = ((s.hours||"") + " · " + (s.pickupAddress||"")).trim();
 }
 function renderCats(){
   const chips = [{id:"all", name:"Все блюда"}].concat(MENU.categories);
@@ -522,14 +595,14 @@ function renderGrid(){
   );
   $("#emptyRes").classList.toggle("hidden", list.length>0);
   $("#grid").innerHTML = list.map(p=>`
-    <article class="card">
-      <div class="ph" data-open="${p.id}">
+    <article class="card" data-open="${p.id}">
+      <div class="ph">
         <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
         ${p.hit?'<span class="b-hit">★ Хит</span>':''}
         ${p.temp_photo?'<span class="b-temp">Временное фото</span>':''}
       </div>
       <div class="bd">
-        <h3 data-open="${p.id}">${esc(p.name)}</h3>
+        <h3>${esc(p.name)}</h3>
         <div class="wt">${esc(p.weight)}${p.unit==="100g"?" · продаётся по весу":""}</div>
         <div class="ds">${esc(p.descr||p.composition)}</div>
         <div class="ft">
@@ -1083,6 +1156,7 @@ async function loadSettings(){
   $("#sAddr").value = s.pickupAddress||""; $("#sHours").value = s.hours||"";
   $("#sFree").value = s.freeFrom??""; $("#sCook").value = s.cookDefaultMin??"";
   $("#sDelNote").value = s.deliveryNote||""; $("#sPayNote").value = s.paymentNote||"";
+  $("#sPublicUrl").value = s.publicUrl||""; updQrPreview();
   $("#tgStatus").innerHTML = j.telegram
     ? "✅ <b>Подключён</b> — уведомления о заказах и статусах уходят в Telegram."
     : "⚪ <b>Не подключён</b> — заказы приходят в админку, Telegram не настроен.";
@@ -1096,12 +1170,30 @@ $("#btnSaveSettings").onclick = async ()=>{
       name: $("#sName").value, phone: $("#sPhone").value, pickupAddress: $("#sAddr").value,
       hours: $("#sHours").value, freeFrom: parseFloat($("#sFree").value)||0,
       cookDefaultMin: parseInt($("#sCook").value)||45,
-      deliveryNote: $("#sDelNote").value, paymentNote: $("#sPayNote").value
+      deliveryNote: $("#sDelNote").value, paymentNote: $("#sPayNote").value,
+      publicUrl: $("#sPublicUrl").value.trim()
     })});
     toast("Настройки сохранены");
     await loadMenu(); await loadSettings();
   }catch(e){ err.textContent=e.message; err.style.display="block"; }
 };
+
+function updQrPreview(){
+  const el = $("#sPublicUrl");
+  const base = ((el && el.value.trim()) || "https://shashlik-lipetsk.ru").replace(/\/+$/,"");
+  const src = "/api/qr.svg?url=" + encodeURIComponent(base + "/menu");
+  const img = $("#qrPreview"); if(img) img.src = src;
+  const dl = $("#qrDownload"); if(dl) dl.href = src;
+}
+document.addEventListener("change", e=>{ if(e.target && e.target.id==="sPublicUrl") updQrPreview(); });
+const MASCOT_PHRASES = ["С пылу, с жару — для тебя!","Мангал горячий, мясо маринуется!","Заказывай, пока угли живые!","Здесь знают толк в мясе!","Люля — песня! Попробуй!"];
+let _mp = 0;
+document.addEventListener("click", e=>{
+  if(!e.target.closest || !e.target.closest("#heroMascot")) return;
+  _mp = (_mp+1) % MASCOT_PHRASES.length;
+  const b = $("#mascotBubble"); if(b) b.textContent = MASCOT_PHRASES[_mp];
+});
+if(location.pathname.startsWith("/menu")){ document.body.classList.add("qrmode"); document.title = "Меню — Шашлычная №1"; }
 
 /* ---------- старт ---------- */
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(()=>{}); }

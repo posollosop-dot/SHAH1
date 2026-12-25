@@ -3,10 +3,12 @@
 Запуск: python3 server.py  (порт PORT, по умолчанию 8787; PIN админки — ADMIN_PIN, по умолчанию 2026)
 """
 import base64
+import io
 import json
 import os
 import re
 import sqlite3
+import sys
 import threading
 import urllib.request
 from datetime import datetime, timedelta
@@ -15,6 +17,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "vendor"))
 DATA = ROOT / "data"
 DB_PATH = DATA / "app.db"
 SEED_PATH = ROOT / "seed_menu.json"
@@ -41,6 +44,7 @@ DEFAULT_SETTINGS = {
     "deliveryNote": "Заказы от 2 500 ₽ доставляем бесплатно по Липецку. Меньшие суммы и адреса за чертой города — по тарифам Яндекс-доставки, точную сумму назовёт оператор при подтверждении.",
     "paymentNote": "Наличными или картой при получении. Онлайн-оплаты на сайте нет — заказ подтверждает оператор по телефону.",
     "cookDefaultMin": 45,
+    "publicUrl": "https://shashlik-lipetsk.ru",
 }
 
 _lock = threading.Lock()
@@ -228,7 +232,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         path, q = u.path, parse_qs(u.query)
+        if path in ("/menu", "/menu/"):
+            path = "/index.html"
         try:
+            if path == "/api/qr.svg":
+                return self.api_qr(q)
             if path == "/api/menu":
                 return self.api_menu()
             if path == "/api/orders/track":
@@ -253,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
         if ROOT not in f.parents and f != ROOT:
             return self.send_json({"error": "forbidden"}, 403)
         # только разрешённые зоны
-        if not (rel.startswith("assets/") or rel in ("index.html", "manifest.webmanifest", "sw.js", "favicon.ico")):
+        if not (rel.startswith("assets/") or rel in ("index.html", "qr-card.html", "manifest.webmanifest", "sw.js", "favicon.ico")):
             return self.send_json({"error": "not found"}, 404)
         if not f.is_file():
             return self.send_json({"error": "not found"}, 404)
@@ -262,6 +270,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", MIME.get(f.suffix, "application/octet-stream"))
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "public, max-age=3600" if rel.startswith("assets/") else "no-cache")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def api_qr(self, q):
+        text = (q.get("url", [""])[0] or "").strip()
+        if not text:
+            text = (get_settings().get("publicUrl") or "").rstrip("/") + "/menu"
+        try:
+            import segno
+            buf = io.BytesIO()
+            segno.make_qr(text, error="m").save(buf, kind="svg", scale=6, border=2, dark="#17120d", light="#ffffff")
+            data = buf.getvalue()
+        except Exception as e:
+            return self.send_json({"error": "QR недоступен: " + str(e)[:150]}, 500)
+        self.send_response(200)
+        self.send_header("Content-Type", "image/svg+xml")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(data)
 
@@ -502,7 +528,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/admin/settings" and method in ("PUT", "POST"):
             b = self.body_json()
             s = get_settings()
-            for k in ("name", "phone", "pickupAddress", "hours", "deliveryNote", "paymentNote"):
+            for k in ("name", "phone", "pickupAddress", "hours", "deliveryNote", "paymentNote", "publicUrl"):
                 if k in b:
                     s[k] = str(b[k])[:500]
             if "freeFrom" in b:
