@@ -16,6 +16,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+try:
+    from pywebpush import webpush as _webpush_send
+    from cryptography.hazmat.primitives.asymmetric import ec as _ec
+    from cryptography.hazmat.primitives import serialization as _ser
+except Exception:
+    _webpush_send = None
+    _ec = None
+    _ser = None
+
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "vendor"))
 DATA = ROOT / "data"
@@ -82,8 +91,16 @@ def init_db():
           id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, status TEXT, note TEXT, created_at TEXT);
         CREATE TABLE IF NOT EXISTS audit(
           id INTEGER PRIMARY KEY AUTOINCREMENT, action TEXT, details TEXT, created_at TEXT);
+        CREATE TABLE IF NOT EXISTS push_subs(
+          endpoint TEXT PRIMARY KEY, sub_json TEXT, number TEXT, phone TEXT, created_at TEXT, role TEXT DEFAULT 'client');
         """
     )
+    try:
+        _cols = [r[1] for r in c.execute("PRAGMA table_info(push_subs)").fetchall()]
+        if _cols and "role" not in _cols:
+            c.execute("ALTER TABLE push_subs ADD COLUMN role TEXT DEFAULT 'client'")
+    except Exception:
+        pass
     cnt = c.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     if cnt == 0 and SEED_PATH.exists():
         seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
@@ -239,6 +256,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.api_qr(q)
             if path == "/api/menu":
                 return self.api_menu()
+            if path == "/api/push/config":
+                v = get_vapid()
+                ok = bool(v) and _webpush_send is not None
+                return self.send_json({"enabled": ok, "publicKey": v["public"] if (v and ok) else ""})
             if path == "/api/orders/track":
                 return self.api_track(q)
             if path.startswith("/api/admin/"):
@@ -385,6 +406,10 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         path = u.path
         try:
+            if path == "/api/push/subscribe" and method == "POST":
+                return self.push_subscribe()
+            if path == "/api/push/unsubscribe" and method == "POST":
+                return self.push_unsubscribe()
             if path == "/api/orders" and method == "POST":
                 return self.create_order()
             if path.startswith("/api/admin/"):
@@ -396,6 +421,25 @@ class Handler(BaseHTTPRequestHandler):
             pass
         except Exception as e:
             return self.send_json({"error": str(e)[:300]}, 500)
+
+    def push_subscribe(self):
+        b = self.body_json(); sub = b.get("subscription") or {}
+        ep = sub.get("endpoint") or ""
+        if not ep.startswith("https://") or not (sub.get("keys") or {}).get("p256dh"):
+            return self.send_json({"error": "Некорректная подписка"}, 400)
+        c = conn()
+        role = "owner" if b.get("role") == "owner" else "client"
+        number = "" if role == "owner" else str(b.get("number") or "")
+        c.execute("INSERT OR REPLACE INTO push_subs VALUES(?,?,?,?,?,?)",
+                  (ep, json.dumps(sub, ensure_ascii=False), number, digits(b.get("phone") or "")[-10:], now(), role))
+        c.commit(); c.close()
+        audit("push_subscribed", f"{role}: заказ №{number}" if role == "client" else "owner")
+        return self.send_json({"ok": True, "linked": number, "role": role})
+
+    def push_unsubscribe(self):
+        b = self.body_json()
+        c = conn(); c.execute("DELETE FROM push_subs WHERE endpoint=?", (b.get("endpoint") or "")); c.commit(); c.close()
+        return self.send_json({"ok": True})
 
     def create_order(self):
         b = self.body_json()
@@ -486,6 +530,7 @@ class Handler(BaseHTTPRequestHandler):
         audit("order_created", f"Заказ №{number} на {total:.0f} ₽")
         tg = telegram_notify(f"Новый заказ №{number}\n{name}, {phone}\n{fulfillment} · {total:.0f} ₽\n" +
                              "\n".join(f"• {i['name']} × {i['qty_label']}" for i in items))
+        send_push_to_owners("Шашлычная №1 — новый заказ", f"Заказ №{number} на {round(total)} ₽ · {name} · {phone}")
         return self.send_json({"order": order_view(r), "telegram": tg})
 
     def api_admin_write(self, method, path):
@@ -522,6 +567,7 @@ class Handler(BaseHTTPRequestHandler):
                 c.commit()
                 audit("order_status", f"Заказ №{r['number']} → {status}")
                 telegram_notify(f"Заказ №{r['number']}: {STATUS_LABEL.get(status, status)}")
+                send_push_to_order(r["number"], "Шашлычная №1", f"Заказ №{r['number']}: {STATUS_LABEL.get(status, status)}")
             r2 = c.execute("SELECT * FROM orders WHERE id=?", (oid,)).fetchone()
             c.close()
             return self.send_json({"order": order_view(r2, admin=True)})
@@ -625,6 +671,92 @@ class Handler(BaseHTTPRequestHandler):
         c.close()
         audit("product_saved", f"{pid} {name} {price}")
         return self.send_json({"product": r})
+
+
+VAPID_FILE = DATA / "vapid.json"
+
+
+def _b64url(b):
+    return base64.urlsafe_b64encode(b).decode().rstrip("=")
+
+
+def get_vapid():
+    pub = os.environ.get("VAPID_PUBLIC_KEY", "")
+    priv = os.environ.get("VAPID_PRIVATE_KEY", "")
+    subj = os.environ.get("VAPID_SUBJECT", "mailto:zakaz@shashlik-lipetsk.ru")
+    if pub and priv:
+        return {"public": pub, "private": priv, "subject": subj}
+    if _ec is None or _webpush_send is None:
+        return None
+    DATA.mkdir(parents=True, exist_ok=True)
+    if VAPID_FILE.exists():
+        try:
+            d = json.loads(VAPID_FILE.read_text(encoding="utf-8"))
+            if d.get("public") and d.get("private"):
+                return {"public": d["public"], "private": d["private"], "subject": subj}
+        except Exception:
+            pass
+    key = _ec.generate_private_key(_ec.SECP256R1())
+    pub_raw = key.public_key().public_bytes(_ser.Encoding.X962, _ser.PublicFormat.UncompressedPoint)
+    priv_pem = key.private_bytes(_ser.Encoding.PEM, _ser.PrivateFormat.PKCS8, _ser.NoEncryption()).decode()
+    d = {"public": _b64url(pub_raw), "private": priv_pem}
+    VAPID_FILE.write_text(json.dumps(d), encoding="utf-8")
+    return {"public": d["public"], "private": priv_pem, "subject": subj}
+
+
+def _priv_pem(priv):
+    if _ser is None or "BEGIN" in str(priv):
+        return priv
+    try:
+        raw = base64.urlsafe_b64decode(str(priv) + "=" * (-len(str(priv)) % 4))
+        k = _ser.load_der_private_key(raw, password=None)
+        return k.private_bytes(_ser.Encoding.PEM, _ser.PrivateFormat.PKCS8, _ser.NoEncryption()).decode()
+    except Exception:
+        return priv
+
+
+def _deliver_push(rows, title, body, tag, url, audit_label):
+    v = get_vapid()
+    if not v or _webpush_send is None:
+        return {"configured": False, "sent": 0}
+    if not rows:
+        return {"configured": True, "sent": 0}
+    payload = json.dumps({"title": title, "body": body, "icon": "/assets/icon-192.png",
+                          "badge": "/assets/icon-192.png", "tag": tag, "url": url}, ensure_ascii=False)
+    sent, dead = 0, []
+    for r in rows:
+        try:
+            _webpush_send(subscription_info=json.loads(r["sub_json"]), data=payload,
+                          vapid_private_key=_priv_pem(v["private"]),
+                          vapid_claims={"sub": v["subject"]}, timeout=10)
+            sent += 1
+        except Exception as e:
+            sc = getattr(e, "status_code", None)
+            if sc is None and hasattr(e, "response"):
+                sc = getattr(e.response, "status_code", None)
+            if sc in (404, 410):
+                dead.append(r["endpoint"])
+            audit("push_failed", f"{audit_label}: {str(e)[:120]}")
+    if dead:
+        c = conn()
+        c.executemany("DELETE FROM push_subs WHERE endpoint=?", [(e,) for e in dead])
+        c.commit(); c.close()
+    audit("push_sent", f"{audit_label}: доставлено {sent}/{len(rows)}")
+    return {"configured": True, "sent": sent, "invalid": len(dead)}
+
+
+def send_push_to_order(number, title, body):
+    c = conn()
+    rows = c.execute("SELECT endpoint, sub_json FROM push_subs WHERE number=? AND role='client'", (str(number),)).fetchall()
+    c.close()
+    return _deliver_push(rows, title, body, f"sh1-order-{number}", "/", f"заказ №{number}")
+
+
+def send_push_to_owners(title, body):
+    c = conn()
+    rows = c.execute("SELECT endpoint, sub_json FROM push_subs WHERE role='owner'").fetchall()
+    c.close()
+    return _deliver_push(rows, title, body, "sh1-owner-new-order", "/#admin", "владельцу (новые заказы)")
 
 
 def telegram_configured():

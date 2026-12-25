@@ -1,4 +1,4 @@
-const CACHE = "shashlichnaya-v4";
+const CACHE = "shashlichnaya-v5";
 const SHELL = [
   "/", "/index.html", "/manifest.webmanifest",
   "/assets/mascot.png", "/assets/qr-menu.png", "/assets/icon-192.png", "/assets/icon-512.png",
@@ -24,4 +24,25 @@ self.addEventListener("fetch", e => {
       }).catch(() => caches.match("/index.html"))
     )
   );
+});
+// Web Push: статус заказа гостю
+self.addEventListener("push", e => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : "" }; }
+  const title = data.title || "Шашлычная №1";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "Статус вашего заказа обновился.",
+    icon: data.icon || "/assets/icon-192.png",
+    badge: "/assets/icon-192.png",
+    tag: data.tag || "sh1-order",
+    data: { url: data.url || "/" }
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ("focus" in c) return c.focus(); }
+    return clients.openWindow(url);
+  }));
 });

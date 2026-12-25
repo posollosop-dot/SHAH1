@@ -6,6 +6,7 @@
 import { createRequire } from 'module';
 import { neon } from '@neondatabase/serverless';
 import QRCode from 'qrcode';
+import webPush from 'web-push';
 
 const require = createRequire(import.meta.url);
 const seed = require('../seed_menu.json');
@@ -42,6 +43,7 @@ function seedState() {
     settings: { ...DEFAULT_SETTINGS },
     orders: [],
     audit: [],
+    pushSubs: [],
     seq: 0,
   };
 }
@@ -116,7 +118,7 @@ function slugify(s) {
   return String(s).toLowerCase().split('').map(ch => tr[ch] ?? ch).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'product';
 }
 function audit(state, action, details) {
-  state.audit.push({ id: ++state.seq, action, details: String(details || '').slice(0, 500), created_at: nowStr() });
+  state.audit.push({ id: state.audit.length + 1, action, details: String(details || '').slice(0, 500), created_at: nowStr() });
 }
 function orderView(o, admin) {
   const v = {
@@ -161,6 +163,51 @@ function statsOf(state) {
   };
 }
 
+function pushConfigured() { return !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY); }
+let _vapidDone = false;
+function configurePush() {
+  if (_vapidDone || !pushConfigured()) return;
+  webPush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:zakaz@shashlik-lipetsk.ru', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+  _vapidDone = true;
+}
+async function sendPushToOrder(state, number, bodyText) {
+  const subs = (state.pushSubs || []).filter(s => String(s.number) === String(number));
+  if (!subs.length || !pushConfigured()) return { configured: pushConfigured(), sent: 0 };
+  configurePush();
+  const payload = JSON.stringify({ title: 'Шашлычная №1', body: bodyText, icon: '/assets/icon-192.png', badge: '/assets/icon-192.png', tag: `sh1-order-${number}`, url: '/' });
+  let sent = 0; const dead = new Set();
+  for (const s of subs) {
+    try { await webPush.sendNotification(s.subscription, payload, { TTL: 86400, urgency: 'high' }); sent++; }
+    catch (e) {
+      const code = e && e.statusCode;
+      if (code === 404 || code === 410) dead.add(s.endpoint);
+      audit(state, 'push_failed', `заказ №${number}: ${String(e && e.message || e).slice(0, 120)}`);
+    }
+  }
+  if (dead.size) state.pushSubs = state.pushSubs.filter(s => !dead.has(s.endpoint));
+  if (subs.length) audit(state, 'push_sent', `заказ №${number}: доставлено ${sent}/${subs.length}`);
+  return { configured: true, sent };
+}
+
+async function sendPushToOwners(state, bodyText) {
+  const subs = (state.pushSubs || []).filter(s => s.role === 'owner');
+  if (!subs.length || !pushConfigured()) return { configured: pushConfigured(), sent: 0 };
+  configurePush();
+  const payload = JSON.stringify({ title: 'Шашлычная №1 — новый заказ', body: bodyText, icon: '/assets/icon-192.png', badge: '/assets/icon-192.png', tag: 'sh1-owner-new-order', url: '/#admin' });
+  let sent = 0; const dead = new Set();
+  for (const s of subs) {
+    try { await webPush.sendNotification(s.subscription, payload, { TTL: 86400, urgency: 'high' }); sent++; }
+    catch (e) {
+      const code = e && e.statusCode;
+      if (code === 404 || code === 410) dead.add(s.endpoint);
+      audit(state, 'push_failed', `владельцу (новые заказы): ${String(e && e.message || e).slice(0, 120)}`);
+    }
+  }
+  if (dead.size) state.pushSubs = state.pushSubs.filter(s => !dead.has(s.endpoint));
+  if (subs.length) audit(state, 'push_sent', `владельцу (новые заказы): доставлено ${sent}/${subs.length}`);
+  return { configured: true, sent };
+}
+
 // ---------- обработчик ----------
 export default async function handler(req, res) {
   const url = new URL(req.url || '/', 'http://local');
@@ -176,6 +223,29 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', 'image/svg+xml');
       res.setHeader('Cache-Control', 'no-store');
       return res.end(svg);
+    }
+
+    if (path === '/api/push/config' && method === 'GET')
+      return send(res, 200, { enabled: pushConfigured(), publicKey: process.env.VAPID_PUBLIC_KEY || '' });
+    if (path === '/api/push/subscribe' && method === 'POST') {
+      const b = await readBody(req);
+      const sub = b.subscription || {};
+      if (!String(sub.endpoint || '').startsWith('https://') || !(sub.keys || {}).p256dh) return send(res, 400, { error: 'Некорректная подписка' });
+      const state = await loadState();
+      state.pushSubs = state.pushSubs || [];
+      state.pushSubs = state.pushSubs.filter(s => s.endpoint !== sub.endpoint);
+      const role = b.role === 'owner' ? 'owner' : 'client';
+      state.pushSubs.push({ endpoint: sub.endpoint, subscription: sub, role, number: role === 'owner' ? '' : String(b.number || ''), phone: digits(b.phone).slice(-10), created_at: nowStr() });
+      audit(state, 'push_subscribed', `заказ №${b.number || ''}`);
+      await saveState(state);
+      return send(res, 200, { ok: true, linked: role === 'owner' ? '' : String(b.number || ''), role });
+    }
+    if (path === '/api/push/unsubscribe' && method === 'POST') {
+      const b = await readBody(req);
+      const state = await loadState();
+      state.pushSubs = (state.pushSubs || []).filter(s => s.endpoint !== b.endpoint);
+      await saveState(state);
+      return send(res, 200, { ok: true });
     }
 
     if (path === '/api/menu' && method === 'GET') {
@@ -258,6 +328,8 @@ export default async function handler(req, res) {
       audit(state, 'order_created', `Заказ №${order.number} на ${Math.round(order.total)} ₽`);
       await saveState(state);
       const tg = await telegramNotify(`Новый заказ №${order.number}\n${name}, ${phone}\n${fulfillment} · ${Math.round(order.total)} ₽\n` + items.map(i => `• ${i.name} × ${i.qty_label}`).join('\n'));
+      await sendPushToOwners(state, `Заказ №${order.number} на ${Math.round(order.total)} ₽ · ${name} · ${phone}`);
+      await saveState(state);
       return send(res, 200, { order: orderView(order, false), telegram: tg });
     }
 
@@ -326,6 +398,8 @@ export default async function handler(req, res) {
           audit(state, 'order_status', `Заказ №${o.number} → ${status}`);
           await saveState(state);
           await telegramNotify(`Заказ №${o.number}: ${STATUS_LABEL[status] || status}`);
+          await sendPushToOrder(state, o.number, `Заказ №${o.number}: ${STATUS_LABEL[status] || status}`);
+          await saveState(state);
           return send(res, 200, { order: orderView(o, true) });
         }
         await saveState(state);

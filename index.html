@@ -369,6 +369,11 @@ body.qrmode #btnAdmin{display:none}
 
     <div id="admPanel" class="hidden">
       <div id="newBanner"></div>
+      <div class="ocard">
+        <h4>📣 Пуш владельца о новых заказах</h4>
+        <p class="meta">Нажмите на телефоне владельца — и пуш «Новый заказ №…» будет приходить сюда, даже когда админка закрыта. На iPhone сайт сначала нужно установить на экран «Домой».</p>
+        <button class="bigbtn" id="btnOwnerPush" type="button">Включить пуш о новых заказах</button>
+      </div>
       <div class="adm-cards" id="admStats"></div>
       <div class="tabs">
         <button class="tab on" data-tab="orders" type="button">Заказы</button>
@@ -947,12 +952,37 @@ function showSuccess(order){
       </div>
       ${stepsHtml(order)}
       <button class="bigbtn" id="sTrack" type="button">Отслеживать заказ</button>
+      ${pushSupported()?'<button class="bigbtn ghost" id="sPush" type="button">Включить пуш о статусе заказа</button>':''}
       <button class="bigbtn ghost" id="sContinue" type="button">Продолжить покупки</button>
     </div>`;
   $("#sTrack").onclick = ()=>{ closeSheets(); openTrack(); };
+  const _sp = $("#sPush"); if(_sp) _sp.onclick = ()=>subscribePush(order.number, order.phone);
   $("#sContinue").onclick = closeSheets;
   openSheet("sSheet");
   $("#mascotBubble").textContent = "Заказ принят — мангал греется!";
+}
+
+function pushSupported(){ return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window); }
+function urlBase64ToUint8Array(base64String){
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g,"+").replace(/_/g,"/");
+  const raw = atob(base64); const out = new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i);
+  return out;
+}
+async function subscribePush(number, phone, role){
+  if(!pushSupported()){ toast("Браузер не поддерживает пуш-уведомления"); return; }
+  try{
+    const cfg = await api("/api/push/config");
+    if(!cfg.enabled || !cfg.publicKey){ toast("Пуши пока не настроены на сервере"); return; }
+    const perm = await Notification.requestPermission();
+    if(perm !== "granted"){ toast("Разрешите уведомления, чтобы получать статус заказа"); return; }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:urlBase64ToUint8Array(cfg.publicKey)});
+    await api("/api/push/subscribe",{method:"POST", body:JSON.stringify({subscription:sub.toJSON(), number:String(number||""), phone:String(phone||""), role: role==="owner"?"owner":"client"})});
+    toast(role==="owner" ? "Готово! Будем присылать пуш о новых заказах на этот телефон" : "Готово! Пришлём пуш при смене статуса заказа №"+number);
+  }catch(e){ toast("Не удалось включить пуш: "+e.message); }
 }
 
 /* ---------- отслеживание ---------- */
@@ -976,7 +1006,9 @@ async function doTrack(){
         <div style="margin-top:6px">${j.order.items.map(i=>`• ${esc(i.name)} — ${esc(i.qty_label)}`).join("<br>")}</div>
       </div>
       ${stepsHtml(j.order)}
+      ${pushSupported()?'<button class="bigbtn ghost" id="tPush" type="button">Подключить пуш к этому заказу</button>':''}
       <p class="meta">Страница обновляется сама каждые 15 секунд.</p>`;
+    const _tp = $("#tPush"); if(_tp) _tp.onclick = ()=>subscribePush(trackData.number, trackData.phone);
     clearInterval(trackTimer);
     trackTimer = setInterval(doTrack, 15000);
   }catch(e){ err.textContent = e.message; err.style.display="block"; }
@@ -1011,6 +1043,7 @@ $("#pinBtn").onclick = async ()=>{
   }
 };
 
+const _bop = $("#btnOwnerPush"); if(_bop) _bop.onclick = ()=>subscribePush("", "", "owner");
 $$(".tab").forEach(t=>t.onclick=()=>{
   $$(".tab").forEach(x=>x.classList.toggle("on", x===t));
   ["orders","menu","settings","stats"].forEach(k=>$("#tab-"+k).classList.toggle("hidden", k!==t.dataset.tab));
