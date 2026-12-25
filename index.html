@@ -493,6 +493,12 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 const digits = s => (s||"").replace(/\D/g,"");
+function telHref(p){
+  let d = digits(p);
+  if(d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
+  else if(d.length === 10) d = "7" + d;
+  return "tel:+" + d;
+}
 const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let MENU = {categories:[], products:[], settings:{}};
@@ -571,11 +577,11 @@ function applySettings(){
   $("#chipHours").textContent = s.hours || "";
   const _pn = $("#hdrPhone .phnum");
   if(_pn) _pn.textContent = s.phone || "Позвонить";
-  $("#hdrPhone").href = "tel:" + digits(s.phone);
+  $("#hdrPhone").href = telHref(s.phone);
   $("#footAddr").textContent = s.pickupAddress || "";
   $("#footHours").textContent = s.hours || "";
   $("#footPhone").textContent = s.phone || "";
-  $("#footPhone").href = "tel:" + digits(s.phone);
+  $("#footPhone").href = telHref(s.phone);
   $("#footPay").textContent = s.paymentNote || "";
   $("#coPickupAddr").textContent = s.pickupAddress || "";
   $("#coPayNote").textContent = s.paymentNote || "";
@@ -583,7 +589,7 @@ function applySettings(){
   if(ia) ia.textContent = s.pickupAddress||"";
   if(idl) idl.textContent = s.deliveryNote||"";
   if(ip) ip.textContent = s.paymentNote||"";
-  if(iph){ iph.href = "tel:"+digits(s.phone); iph.textContent = "Позвонить и заказать · "+(s.phone||""); }
+  if(iph){ iph.href = telHref(s.phone); iph.textContent = "Позвонить и заказать · "+(s.phone||""); }
   if(qhm) qhm.textContent = ((s.hours||"") + " · " + (s.pickupAddress||"")).trim();
 }
 function renderCats(){
@@ -1009,7 +1015,7 @@ function orderCard(o){
   return `<div class="ocard ${fresh?"fresh":""}" data-oid="${o.id}">
     <h4>Заказ №${esc(o.number)} ${fresh?'<span class="b-hit" style="position:static">НОВЫЙ</span>':""}</h4>
     <div class="mut">${esc(o.created_at)} · ${o.fulfillment==="pickup"?"Самовывоз":"Доставка"} · ${esc(o.desired_time||"")} · ${esc(o.payment==="cash_on_delivery"?"Наличными":"Картой") + " при получении"}</div>
-    <div><b>${esc(o.name)}</b> · <a href="tel:${digits(o.phone)}">${esc(o.phone)}</a></div>
+    <div><b>${esc(o.name)}</b> · <a href="${telHref(o.phone)}">${esc(o.phone)}</a></div>
     <div class="mut">${esc(addrStr(o))}</div>
     <div class="items">${o.items.map(i=>`• <b>${esc(i.name)}</b> — ${esc(i.qty_label)}${i.comment?` <span class="mut">(«${esc(i.comment)}»)</span>`:""}${(i.extras||[]).map(e=>`<br>&nbsp;&nbsp;+ ${esc(e.name)} × ${e.qty}`).join("")}`).join("<br>")}
       <div style="margin-top:6px"><b>${fmt(o.subtotal)}</b> · ${o.fulfillment==="pickup"?"самовывоз":(o.delivery_fee_tbd?"доставка уточняется оператором":(o.delivery_fee===0?"доставка бесплатно":"доставка "+fmt(o.delivery_fee)))} · <b>Итого ${fmt(o.total)}</b></div>
