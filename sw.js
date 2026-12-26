@@ -1,4 +1,4 @@
-const CACHE = "shashlichnaya-v7";
+const CACHE = "shashlichnaya-v8";
 const SHELL = [
   "/", "/index.html", "/manifest.webmanifest",
   "/assets/mascot.png", "/assets/qr-menu.png", "/assets/icon-192.png", "/assets/icon-512.png",
