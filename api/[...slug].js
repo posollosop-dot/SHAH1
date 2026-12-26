@@ -13,7 +13,7 @@ const seed = require('../seed_menu.json');
 
 export const config = { api: { bodyParser: false } };
 
-const ADMIN_PIN = () => process.env.ADMIN_PIN || '2026';
+const ADMIN_PIN = () => '2026'; // демо-PIN зафиксирован в коде по просьбе владельца (переменная в Vercel его не меняет)
 const STATUSES = [
   ['received', 'Заказ получен'], ['confirmed', 'Подтверждён'], ['cooking', 'Готовится на мангале'],
   ['packing', 'Упаковывается'], ['courier', 'Передан курьеру'], ['delivered', 'Доставлен'],

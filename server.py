@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "vendor"))
 DATA = ROOT / "data"
 DB_PATH = DATA / "app.db"
 SEED_PATH = ROOT / "seed_menu.json"
-ADMIN_PIN = os.environ.get("ADMIN_PIN", "2026")
+ADMIN_PIN = "2026"  # демо-PIN зафиксирован в коде по просьбе владельца
 PORT = int(os.environ.get("PORT", "8787"))
 
 STATUSES = [
