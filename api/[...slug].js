@@ -30,14 +30,7 @@ const DEFAULT_SETTINGS = {
   paymentNote: 'Наличными или картой при получении. Онлайн-оплаты на сайте нет — заказ подтверждает оператор по телефону.',
   cookDefaultMin: 45,
   publicUrl: 'https://xn-----1-43dnnk5atqgfmc3af7iqab8dc.xn--p1ai',
-  zones: 'Основной зал|Столы у мангала|Летняя терраса',
-  reserveNote: 'Бронь подтверждаем по телефону. Для компаний от 10 человек и банкетов позвоните нам — подберём посадку.',
 };
-
-const RESERVE_LABELS = { new: 'Новая бронь', confirmed: 'Подтверждено', cancelled: 'Отменено', done: 'Завершено' };
-function reserveView(r) {
-  return { id: r.id, code: r.code || '', name: r.name, phone: r.phone, date: r.date, time: r.time, guests: r.guests, zone: r.zone || '', comment: r.comment || '', status: r.status, created_at: r.created_at };
-}
 
 function seedState() {
   return {
@@ -49,7 +42,6 @@ function seedState() {
     })),
     settings: { ...DEFAULT_SETTINGS },
     orders: [],
-    reservations: [],
     audit: [],
     pushSubs: [],
     seq: 0,
@@ -341,35 +333,6 @@ export default async function handler(req, res) {
       return send(res, 200, { order: orderView(order, false), telegram: tg });
     }
 
-    if (path === '/api/reservations' && method === 'POST') {
-      const b = await readBody(req);
-      const state = await loadState();
-      state.reservations = state.reservations || [];
-      const name = String(b.name || '').trim();
-      const phone = String(b.phone || '').trim();
-      const date = String(b.date || '').trim();
-      const time = String(b.time || '').trim();
-      const guests = parseInt(b.guests, 10);
-      const comment = String(b.comment || '').trim().slice(0, 500);
-      let zone = String(b.zone || '').trim().slice(0, 60);
-      if (name.length < 2) return send(res, 400, { error: 'Укажите имя' });
-      if (digits(phone).length < 10) return send(res, 400, { error: 'Укажите телефон полностью' });
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return send(res, 400, { error: 'Укажите дату' });
-      if (date < nowStr().slice(0, 10)) return send(res, 400, { error: 'Дата уже прошла — выберите другую' });
-      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return send(res, 400, { error: 'Укажите время' });
-      if (!Number.isFinite(guests) || guests < 1 || guests > 30) return send(res, 400, { error: 'Укажите число гостей (1–30)' });
-      const zones = String(state.settings.zones || '').split('|').map(z => z.trim()).filter(Boolean);
-      if (zones.length && !zones.includes(zone)) zone = zones[0];
-      const code = 'BRN-' + (1000 + ((state.reservations.reduce((m, r) => Math.max(m, r.id || 0), 0) + 1) % 9000));
-      const r = { id: ++state.seq, code, name: name.slice(0, 80), phone: phone.slice(0, 30), date, time, guests, zone, comment, status: 'new', created_at: nowStr() };
-      state.reservations.push(r);
-      audit(state, 'reservation_created', `Бронь ${code}: ${date} ${time}, ${guests} гост.`);
-      await saveState(state);
-      await telegramNotify(`Новая бронь столика ${code}\n${name}, ${phone}\n${date} в ${time} · ${guests} гост. · ${zone}` + (comment ? `\nКомментарий: ${comment}` : ''));
-      await sendPushToOwners(state, `Новая бронь ${code} · ${date} ${time} · ${guests} гост.`);
-      return send(res, 200, { ok: true, id: r.id, code });
-    }
-
     if (path.startsWith('/api/admin/')) {
       if (req.headers['x-admin-pin'] !== ADMIN_PIN()) return send(res, 401, { error: 'admin pin required' });
       const state = await loadState();
@@ -377,10 +340,6 @@ export default async function handler(req, res) {
       if (path === '/api/admin/session') return send(res, 200, { ok: true, telegram: telegramConfigured() });
       if (path === '/api/admin/orders' && method === 'GET')
         return send(res, 200, { orders: [...state.orders].sort((a, b) => b.id - a.id).map(o => orderView(o, true)) });
-      if (path === '/api/admin/reservations' && method === 'GET') {
-        state.reservations = state.reservations || [];
-        return send(res, 200, { reservations: [...state.reservations].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || b.id - a.id).map(reserveView) });
-      }
       if (path === '/api/admin/products' && method === 'GET')
         return send(res, 200, { products: state.products, categories: state.categories });
       if (path === '/api/admin/settings' && method === 'GET')
@@ -391,7 +350,7 @@ export default async function handler(req, res) {
 
       if (path === '/api/admin/settings' && ['PUT', 'POST'].includes(method)) {
         const b = await readBody(req);
-        for (const k of ['name', 'phone', 'pickupAddress', 'hours', 'deliveryNote', 'paymentNote', 'publicUrl', 'zones', 'reserveNote'])
+        for (const k of ['name', 'phone', 'pickupAddress', 'hours', 'deliveryNote', 'paymentNote', 'publicUrl'])
           if (k in b) state.settings[k] = String(b[k]).slice(0, 500);
         if ('freeFrom' in b) state.settings.freeFrom = parseFloat(b.freeFrom) || 0;
         if ('cookDefaultMin' in b) state.settings.cookDefaultMin = parseInt(b.cookDefaultMin) || 45;
@@ -411,22 +370,6 @@ export default async function handler(req, res) {
         audit(state, 'photo_uploaded', b.name);
         await saveState(state);
         return send(res, 200, { url: `data:${mimeMap[e]};base64,${buf.toString('base64')}` });
-      }
-
-      const mr = path.match(/^\/api\/admin\/reservations\/(\d+)\/status$/);
-      if (mr && ['POST', 'PUT'].includes(method)) {
-        const rid = parseInt(mr[1], 10);
-        const b = await readBody(req);
-        const status = String(b.status || '');
-        if (!RESERVE_LABELS[status]) return send(res, 400, { error: 'bad status' });
-        state.reservations = state.reservations || [];
-        const r = state.reservations.find(x => x.id === rid);
-        if (!r) return send(res, 404, { error: 'reservation not found' });
-        r.status = status;
-        audit(state, 'reservation_status', `Бронь ${r.code} → ${status}`);
-        await saveState(state);
-        await telegramNotify(`Бронь ${r.code}: ${RESERVE_LABELS[status]}`);
-        return send(res, 200, { reservation: reserveView(r) });
       }
 
       const mo = path.match(/^\/api\/admin\/orders\/(\d+)\/(status|cancel|fields)$/);

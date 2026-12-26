@@ -54,8 +54,6 @@ DEFAULT_SETTINGS = {
     "paymentNote": "Наличными или картой при получении. Онлайн-оплаты на сайте нет — заказ подтверждает оператор по телефону.",
     "cookDefaultMin": 45,
     "publicUrl": "https://xn-----1-43dnnk5atqgfmc3af7iqab8dc.xn--p1ai",
-    "zones": "Основной зал|Столы у мангала|Летняя терраса",
-    "reserveNote": "Бронь подтверждаем по телефону. Для компаний от 10 человек и банкетов позвоните нам — подберём посадку.",
 }
 
 _lock = threading.Lock()
@@ -95,10 +93,6 @@ def init_db():
           id INTEGER PRIMARY KEY AUTOINCREMENT, action TEXT, details TEXT, created_at TEXT);
         CREATE TABLE IF NOT EXISTS push_subs(
           endpoint TEXT PRIMARY KEY, sub_json TEXT, number TEXT, phone TEXT, created_at TEXT, role TEXT DEFAULT 'client');
-        CREATE TABLE IF NOT EXISTS reservations(
-          id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, customer_name TEXT, phone TEXT,
-          date TEXT, time TEXT, guests INTEGER, zone TEXT, comment TEXT,
-          status TEXT DEFAULT 'new', created_at TEXT);
         """
     )
     try:
@@ -168,17 +162,6 @@ def get_product(pid):
 
 def digits(s):
     return re.sub(r"\D", "", str(s or ""))
-
-
-RESERVE_STATUSES = {"new": "Новая бронь", "confirmed": "Подтверждено", "cancelled": "Отменено", "done": "Завершено"}
-
-
-def reserve_view(r):
-    return {
-        "id": r["id"], "code": r["code"] or "", "name": r["customer_name"], "phone": r["phone"],
-        "date": r["date"], "time": r["time"], "guests": r["guests"], "zone": r["zone"] or "",
-        "comment": r["comment"] or "", "status": r["status"], "created_at": r["created_at"],
-    }
 
 
 def telegram_notify(text):
@@ -367,10 +350,6 @@ class Handler(BaseHTTPRequestHandler):
             c.close()
             s = get_settings()
             return self.send_json({"settings": s, "telegram": telegram_configured()})
-        if path == "/api/admin/reservations":
-            rows = c.execute("SELECT * FROM reservations ORDER BY date, time, id DESC LIMIT 300").fetchall()
-            c.close()
-            return self.send_json({"reservations": [reserve_view(r) for r in rows]})
         if path == "/api/admin/audit":
             rows = [dict(r) for r in c.execute("SELECT * FROM audit ORDER BY id DESC LIMIT 100").fetchall()]
             c.close()
@@ -433,8 +412,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self.push_unsubscribe()
             if path == "/api/orders" and method == "POST":
                 return self.create_order()
-            if path == "/api/reservations" and method == "POST":
-                return self.create_reservation()
             if path.startswith("/api/admin/"):
                 if not self.admin_ok():
                     return self.send_json({"error": "admin pin required"}, 401)
@@ -556,47 +533,6 @@ class Handler(BaseHTTPRequestHandler):
         send_push_to_owners("Шашлычная №1 — новый заказ", f"Заказ №{number} на {round(total)} ₽ · {name} · {phone}")
         return self.send_json({"order": order_view(r), "telegram": tg})
 
-    def create_reservation(self):
-        b = self.body_json()
-        name = str(b.get("name") or "").strip()
-        phone = str(b.get("phone") or "").strip()
-        date = str(b.get("date") or "").strip()
-        time = str(b.get("time") or "").strip()
-        try:
-            guests = int(b.get("guests"))
-        except Exception:
-            guests = 0
-        zone = str(b.get("zone") or "").strip()[:60]
-        comment = str(b.get("comment") or "").strip()[:500]
-        if len(name) < 2:
-            return self.send_json({"error": "Укажите имя"}, 400)
-        if len(digits(phone)) < 10:
-            return self.send_json({"error": "Укажите телефон полностью"}, 400)
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-            return self.send_json({"error": "Укажите дату"}, 400)
-        if date < now()[:10]:
-            return self.send_json({"error": "Дата уже прошла — выберите другую"}, 400)
-        if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", time):
-            return self.send_json({"error": "Укажите время"}, 400)
-        if guests < 1 or guests > 30:
-            return self.send_json({"error": "Укажите число гостей (1–30)"}, 400)
-        zones = [z.strip() for z in str(get_settings().get("zones", "")).split("|") if z.strip()]
-        if zones and zone not in zones:
-            zone = zones[0]
-        c = conn()
-        last = c.execute("SELECT COALESCE(MAX(id),0) FROM reservations").fetchone()[0]
-        code = "BRN-" + str(1000 + (last + 1) % 9000)
-        c.execute(
-            "INSERT INTO reservations(code,customer_name,phone,date,time,guests,zone,comment,status,created_at) "
-            "VALUES(?,?,?,?,?,?,?,?, 'new', ?)",
-            (code, name[:80], phone[:30], date, time, guests, zone, comment, now()))
-        c.commit()
-        rid = c.execute("SELECT last_insert_rowid()").fetchone()[0]
-        c.close()
-        audit("reservation_created", f"Бронь {code}: {date} {time}, {guests} гост.")
-        telegram_notify(f"Новая бронь столика {code}\n{name}, {phone}\n{date} в {time} · {guests} гост. · {zone}" + (f"\nКомментарий: {comment}" if comment else ""))
-        return self.send_json({"ok": True, "id": rid, "code": code})
-
     def api_admin_write(self, method, path):
         m = re.match(r"^/api/admin/orders/(\d+)/(status|cancel|fields)$", path)
         if m:
@@ -635,29 +571,10 @@ class Handler(BaseHTTPRequestHandler):
             r2 = c.execute("SELECT * FROM orders WHERE id=?", (oid,)).fetchone()
             c.close()
             return self.send_json({"order": order_view(r2, admin=True)})
-        mr = re.match(r"^/api/admin/reservations/(\d+)/status$", path)
-        if mr and method in ("POST", "PUT"):
-            rid = int(mr.group(1))
-            b = self.body_json()
-            status = str(b.get("status") or "")
-            if status not in RESERVE_STATUSES:
-                return self.send_json({"error": "bad status"}, 400)
-            c = conn()
-            r = c.execute("SELECT * FROM reservations WHERE id=?", (rid,)).fetchone()
-            if not r:
-                c.close()
-                return self.send_json({"error": "reservation not found"}, 404)
-            c.execute("UPDATE reservations SET status=? WHERE id=?", (status, rid))
-            c.commit()
-            audit("reservation_status", f"Бронь {r['code']} → {status}")
-            r2 = c.execute("SELECT * FROM reservations WHERE id=?", (rid,)).fetchone()
-            c.close()
-            telegram_notify(f"Бронь {r2['code']}: {RESERVE_STATUSES[status]}")
-            return self.send_json({"reservation": reserve_view(r2)})
         if path == "/api/admin/settings" and method in ("PUT", "POST"):
             b = self.body_json()
             s = get_settings()
-            for k in ("name", "phone", "pickupAddress", "hours", "deliveryNote", "paymentNote", "publicUrl", "zones", "reserveNote"):
+            for k in ("name", "phone", "pickupAddress", "hours", "deliveryNote", "paymentNote", "publicUrl"):
                 if k in b:
                     s[k] = str(b[k])[:500]
             if "freeFrom" in b:
