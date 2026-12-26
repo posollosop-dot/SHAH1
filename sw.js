@@ -1,10 +1,11 @@
-const CACHE = "shashlichnaya-v5";
+const CACHE = "shashlichnaya-v6";
 const SHELL = [
   "/", "/index.html", "/manifest.webmanifest",
   "/assets/mascot.png", "/assets/qr-menu.png", "/assets/icon-192.png", "/assets/icon-512.png",
   "/assets/food/hero.jpg", "/assets/food/set.jpg", "/assets/food/lyulya.jpg",
   "/assets/food/shaurma.jpg", "/assets/food/ryba.jpg", "/assets/food/stoly.jpg",
-  "/assets/food/napitki.jpg"
+  "/assets/food/napitki.jpg",
+  "/assets/food/mangal-hero.jpg", "/assets/food/interior-hall.jpg", "/assets/food/set-board.jpg", "/assets/food/coals-bg.jpg"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
