@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {"id": "mix", "name": "Шашлычный микс", "sort": 1},
+    {"id": "shaurma", "name": "Шаурма", "sort": 2},
+    {"id": "shashlyk", "name": "Шашлык", "sort": 3},
+    {"id": "lyulya", "name": "Люля-кебаб", "sort": 4},
+    {"id": "zakuski", "name": "Закуски", "sort": 5},
+    {"id": "salaty", "name": "Салаты", "sort": 6},
+    {"id": "kshash", "name": "К шашлыку", "sort": 7},
+    {"id": "napitki", "name": "Напитки", "sort": 8}
+  ],
+  "products": [
+    {"id": "shashlychny-miks-v-hlebe", "cat": "mix", "name": "Шашлычный микс в хлебе", "descr": "Фирменный микс с мангала в хлебе — сочный шашлык из отборного мяса, маринованного по секретным рецептам.", "comp": "Картошка на мангале — 500 г, шея свиная — 500 г, люля-кебаб с курицей — 2 шт., с говядиной — 1 шт.", "weight": "сет", "price": 2500, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/set.jpg", "hit": 1},
+
+    {"id": "shaurma-svinina-malaya", "cat": "shaurma", "name": "Шаурма из свинины малая", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Свинина на мангале, лаваш, овощи, соус. Вес — 300 г.", "weight": "300 г", "price": 270, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-svinina-bolshaya", "cat": "shaurma", "name": "Шаурма из свинины большая (№1)", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Свинина на мангале, лаваш, овощи, соус. Вес — 500 г.", "weight": "500 г", "price": 400, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-svinina-griby", "cat": "shaurma", "name": "Шаурма с грибами (свинина)", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Свинина на мангале с грибами в лаваше.", "weight": "порция", "price": 330, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-kurica-malaya", "cat": "shaurma", "name": "Шаурма из курицы малая", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Курица на мангале, лаваш, овощи, соус. Вес — 300 г.", "weight": "300 г", "price": 250, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-kurica-srednyaya", "cat": "shaurma", "name": "Шаурма из курицы средняя", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Курица на мангале, лаваш, овощи, соус. Вес — 350 г.", "weight": "350 г", "price": 270, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-kurica-bolshaya", "cat": "shaurma", "name": "Шаурма из курицы большая", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Курица на мангале, лаваш, овощи, соус. Вес — 400 г.", "weight": "400 г", "price": 320, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+    {"id": "shaurma-kurica-nomer1", "cat": "shaurma", "name": "Шаурма из курицы №1", "descr": "Самая большая куриная. Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Курица на мангале, лаваш, овощи, соус. Вес — 500 г.", "weight": "500 г", "price": 370, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 1},
+    {"id": "shaurma-kurica-griby", "cat": "shaurma", "name": "Шаурма с курицей и грибами", "descr": "Лаваш обычный или сырный (сырный — +30 ₽, укажите в комментарии).", "comp": "Курица на мангале с грибами в лаваше.", "weight": "порция", "price": 300, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/shaurma.jpg", "hit": 0},
+
+    {"id": "sheyka-svinaya", "cat": "shashlyk", "name": "Шейка свиная", "descr": "Сочная свиная шейка с открытого огня.", "comp": "Свиная шейка на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 180, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/hero.jpg", "hit": 1},
+    {"id": "koreyka-svinaya", "cat": "shashlyk", "name": "Корейка свиная", "descr": "Свиная корейка на мангале.", "comp": "Свиная корейка на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 170, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/hero.jpg", "hit": 0},
+    {"id": "rebra-svinye", "cat": "shashlyk", "name": "Шашлык из рёбер свинины", "descr": "Свиные рёбра на углях.", "comp": "Рёбра свинины на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 160, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/hero.jpg", "hit": 0},
+    {"id": "koreyka-baranina", "cat": "shashlyk", "name": "Корейка на косточке из баранины", "descr": "Баранина на косточке с открытого огня.", "comp": "Корейка баранины на мангале. Цена за 100 г, продаётся от 100 г.", "weight": "100 г", "price": 300, "unit": "100g", "min": 100, "step": 100, "img": "/assets/food/lyulya.jpg", "hit": 0},
+    {"id": "indeyka", "cat": "shashlyk", "name": "Шашлык из индейки", "descr": "Нежная индейка на мангале.", "comp": "Индейка на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 220, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/set.jpg", "hit": 0},
+    {"id": "kurica-shashlyk", "cat": "shashlyk", "name": "Шашлык из курицы", "descr": "Курица на мангале, мягкая и сочная.", "comp": "Курица на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 150, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/set.jpg", "hit": 0},
+    {"id": "krylyshki", "cat": "shashlyk", "name": "Крылышки куриные", "descr": "Куриные крылышки на углях.", "comp": "Крылышки куриные на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 120, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/set.jpg", "hit": 0},
+    {"id": "semga", "cat": "shashlyk", "name": "Сёмга на углях", "descr": "Стейк сёмги на живом огне.", "comp": "Сёмга на мангале. Цена за 100 г готового блюда.", "weight": "100 г", "price": 350, "unit": "100g", "min": 200, "step": 100, "img": "/assets/food/ryba.jpg", "hit": 0},
+    {"id": "kurica-tabaka", "cat": "shashlyk", "name": "Курица табака", "descr": "Целая курица табака на мангале.", "comp": "Курица табака на мангале. Вес — 1000 г, цена за штуку.", "weight": "1000 г", "price": 650, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/set.jpg", "hit": 0},
+
+    {"id": "lyulya-kurica", "cat": "lyulya", "name": "Люля-кебаб из курицы", "descr": "Нежный куриный люля на шампуре.", "comp": "Куриный фарш на мангале. Порция 130–150 г.", "weight": "130–150 г", "price": 290, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/lyulya.jpg", "hit": 0},
+    {"id": "lyulya-govyadina", "cat": "lyulya", "name": "Люля-кебаб из говядины", "descr": "Классический говяжий люля с дымком.", "comp": "Говяжий фарш на мангале. Порция 130–150 г.", "weight": "130–150 г", "price": 320, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/lyulya.jpg", "hit": 1},
+    {"id": "lyulya-baranina", "cat": "lyulya", "name": "Люля-кебаб из баранины", "descr": "Яркий бараний люля.", "comp": "Бараний фарш на мангале. Порция 130–150 г.", "weight": "130–150 г", "price": 390, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/lyulya.jpg", "hit": 0},
+
+    {"id": "plov", "cat": "zakuski", "name": "Плов узбекский", "descr": "Настоящий узбекский плов.", "comp": "Плов узбекский. Порция 200 г.", "weight": "200 г", "price": 250, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "griby-ugli", "cat": "zakuski", "name": "Грибы на углях", "descr": "Грибы на мангале.", "comp": "Грибы на углях. Порция 100 г.", "weight": "100 г", "price": 120, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/set.jpg", "hit": 0},
+    {"id": "kartofel-ugli", "cat": "zakuski", "name": "Картофель на углях", "descr": "Картофель на мангале.", "comp": "Картофель на углях. Порция 100 г.", "weight": "100 г", "price": 130, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "kartofel-fri", "cat": "zakuski", "name": "Картофель фри", "descr": "Классический фри.", "comp": "Картофель фри. Порция 100 г.", "weight": "100 г", "price": 130, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+
+    {"id": "lavash", "cat": "kshash", "name": "Лаваш армянский", "descr": "Обязательно к шашлыку.", "comp": "Лаваш армянский, 110 г.", "weight": "110 г", "price": 40, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "lepyoshka", "cat": "kshash", "name": "Лепёшка из тандыра", "descr": "Лепёшка из тандыра к мясу.", "comp": "Лепёшка из тандыра, 1 шт.", "weight": "1 шт.", "price": 60, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "sous-shashlychnyy", "cat": "kshash", "name": "Соус шашлычный", "descr": "Фирменный красный соус.", "comp": "Соус шашлычный, порция к мясу.", "weight": "порция", "price": 100, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "sous-belyy", "cat": "kshash", "name": "Соус чесночный", "descr": "Нежный чесночный соус.", "comp": "Соус чесночный, порция к мясу.", "weight": "порция", "price": 100, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+
+    {"id": "salat-grecheskiy", "cat": "salaty", "name": "Салат греческий", "descr": "Лёгкий греческий салат.", "comp": "Салат греческий, порция 100 г.", "weight": "100 г", "price": 150, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "salat-cezar", "cat": "salaty", "name": "Салат цезарь с курицей", "descr": "Классический «Цезарь» с курицей.", "comp": "Салат цезарь с курицей, порция 100 г.", "weight": "100 г", "price": 150, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+    {"id": "salat-olivye", "cat": "salaty", "name": "Салат оливье", "descr": "Домашний оливье.", "comp": "Салат оливье, порция 100 г.", "weight": "100 г", "price": 150, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/stoly.jpg", "hit": 0},
+
+    {"id": "cola-033", "cat": "napitki", "name": "Coca-Cola 0,33 л", "descr": "Coca-Cola в банке.", "comp": "Coca-Cola, 0,33 л.", "weight": "0,33 л", "price": 100, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/napitki.jpg", "hit": 0},
+    {"id": "cola-05", "cat": "napitki", "name": "Coca-Cola 0,5 л", "descr": "Coca-Cola, бутылка.", "comp": "Coca-Cola, 0,5 л.", "weight": "0,5 л", "price": 130, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/napitki.jpg", "hit": 0},
+    {"id": "cola-1l", "cat": "napitki", "name": "Coca-Cola 1 л", "descr": "Coca-Cola на компанию.", "comp": "Coca-Cola, 1 л.", "weight": "1 л", "price": 160, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/napitki.jpg", "hit": 0},
+    {"id": "fanta-05", "cat": "napitki", "name": "Fanta 0,5 л", "descr": "Fanta, бутылка.", "comp": "Fanta, 0,5 л.", "weight": "0,5 л", "price": 130, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/napitki.jpg", "hit": 0},
+    {"id": "fanta-1l", "cat": "napitki", "name": "Fanta 1 л", "descr": "Fanta на компанию.", "comp": "Fanta, 1 л.", "weight": "1 л", "price": 160, "unit": "pc", "min": 1, "step": 1, "img": "/assets/food/napitki.jpg", "hit": 0}
+  ]
+}
