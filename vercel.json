@@ -1,0 +1,57 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/qr.svg",
+      "destination": "/api/qr"
+    },
+    {
+      "source": "/api/orders/track",
+      "destination": "/api/track"
+    },
+    {
+      "source": "/api/push/:r",
+      "destination": "/api/push?r=:r"
+    },
+    {
+      "source": "/api/admin/orders/:id/:action",
+      "destination": "/api/admin?r=orders/:id/:action"
+    },
+    {
+      "source": "/api/admin/products/:id",
+      "destination": "/api/admin?r=products/:id"
+    },
+    {
+      "source": "/api/admin/:r",
+      "destination": "/api/admin?r=:r"
+    },
+    {
+      "source": "/menu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/menu/",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
